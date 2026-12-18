@@ -3,6 +3,28 @@
 Sistema de contenido automatizado de LinkedIn para posicionamiento como experto en IA
 (Mid/Enterprise leaders): pipeline de skills + motor propio de pósters-diagrama animados.
 
+## `skills/` y `brands/` — capa compartida con `Content-agentic-system` y `seo-aeo-agent`
+
+Este repo reutiliza, sin reescribir, los mismos dos skills transversales que ya corren en
+[`jcris21/Content-agentic-system`](https://github.com/jcris21/Content-agentic-system) y en
+[`jcris21/seo-aeo-agent`](https://github.com/jcris21/seo-aeo-agent):
+
+- **`skills/00_brand_icp_core`** — contexto de marca/voz/ICP, lee `brands/<brand_id>/brand_icp.json`.
+- **`skills/01_content_researcher`** — research de tendencias/competidores/VoC filtrado por el ICP del brand activo.
+
+`brands/` trae los perfiles de `creanovas` (voz/ICP completos) y `aileverest` (solo datos
+estructurales confirmados; voz y psicografía marcados `[TODO]` — no generar copy real para
+ese brand todavía). Útil si algún post de LinkedIn termina promocionando/anunciando CreaNovas
+o AI Leverest Academy.
+
+**Importante — esto no reemplaza A1/A2/B1 del blueprint:** `ai-positioning-foundation` (A1) y
+`linkedin-brand-kit` (A2) siguen pendientes de construir, y son sobre el posicionamiento
+**personal** de Cris (ICP: Mid/Enterprise leaders) — un brand distinto a creanovas/aileverest,
+que todavía no tiene su propia carpeta en `brands/`. `linkedin-trend-scout` (B1) puede
+apoyarse en `01_content_researcher` como base, pero el blueprint lo describe específicamente
+como subagente con guardrails propios (nunca inventa datos/cifras, cita fuente, se detiene a
+pedir aprobación de pilar) — revisar la spec corta en el blueprint antes de darlo por construido.
+
 ## Documentación
 
 - [`docs/linkedin-thought-leader-os-blueprint.md`](docs/linkedin-thought-leader-os-blueprint.md) —
