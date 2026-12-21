@@ -9,3 +9,7 @@ before_*.png
 *.mp4
 qa*.png
 check_*.png
+
+# arXiv scout — estado y outputs generados, no se versionan
+system/arxiv_seen.json
+docs/research_briefs/

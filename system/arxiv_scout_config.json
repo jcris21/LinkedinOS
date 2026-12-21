@@ -1,0 +1,29 @@
+{
+  "_note": "Mapeo semana->pilar->query, ver docs/linkedin-trend-scout-arxiv-architecture.md seccion 1. pillar_keywords alimenta el criterio 'relevancia_pilar' del scoring.",
+  "weeks": [
+    {
+      "week": 1,
+      "pillar_label": "P1 — Agentes a producción",
+      "query": "all:\"agent\" AND (all:\"evaluation\" OR all:\"reliability\" OR all:\"production\")",
+      "pillar_keywords": ["production", "reliability", "evaluation", "deployment", "real-world", "failure"]
+    },
+    {
+      "week": 2,
+      "pillar_label": "P2 — Multiagente con criterio",
+      "query": "all:\"multi-agent\" AND (all:\"orchestration\" OR all:\"planning\" OR all:\"coordination\")",
+      "pillar_keywords": ["multi-agent", "orchestration", "coordination", "planning", "collaboration"]
+    },
+    {
+      "week": 3,
+      "pillar_label": "P3 — Grounding real",
+      "query": "all:\"agent\" AND (all:\"retrieval augmented\" OR all:\"tool use\" OR all:\"MCP\")",
+      "pillar_keywords": ["retrieval", "rag", "tool use", "grounding", "integration", "mcp"]
+    },
+    {
+      "week": 4,
+      "pillar_label": "P4 — ROI y gobernanza",
+      "query": "all:\"agent\" AND (all:\"productivity\" OR all:\"governance\" OR all:\"human-in-the-loop\")",
+      "pillar_keywords": ["productivity", "governance", "roi", "trust", "human-in-the-loop", "oversight"]
+    }
+  ]
+}

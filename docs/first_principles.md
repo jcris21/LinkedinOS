@@ -70,7 +70,7 @@ puede sonar técnico si no se ancla siempre a una decisión de negocio.
 | P3 | "El conocimiento crítico de cómo resolver excepciones vive en la cabeza de 2-3 personas; cualquier automatización nueva sigue dependiendo de ellas." |
 | P4 | "Aprobamos presupuesto y estrategia de IA hace meses y seguimos sin nada en producción — y no sé qué preguntarle a mi equipo o proveedor para saber si vamos bien." |
 
-## 4. Statement de posicionamiento — `[DRAFT, pendiente de tu validación]`
+## 4. Statement de posicionamiento — ✅ aprobado por Cris (2026-12-21)
 
 > Cris ayuda a líderes Mid/Enterprise a cruzar la brecha entre "tener un piloto de
 > IA" y "tener un sistema de IA en producción que genera números reales" — con la
@@ -78,8 +78,7 @@ puede sonar técnico si no se ancla siempre a una decisión de negocio.
 > promesas, más decisiones medibles.
 
 Esto es una síntesis directa de la voz ya existente de `lab.aileverest.online`, no
-una frase nueva inventada desde cero. Confírmalo, ajústalo o reemplázalo antes de
-que alimente B2 (`linkedin-hook-copywriter`, todavía no construido).
+una frase nueva inventada desde cero.
 
 ## 5. Piloto de 1 mes — mapa semanal (sin copy, sin hooks)
 
@@ -100,8 +99,10 @@ del alcance de este documento.
 
 ## 6. Qué sigue
 
-1. Cris valida/ajusta el statement de posicionamiento (sección 4) y los 4 pilares.
-2. Se corre el arXiv scout (ver `linkedin-trend-scout-arxiv-architecture.md`) para
-   llenar el "slot de novedad" de cada semana con 1+ paper real.
-3. Recién con (1)+(2) resueltos se arma el calendario de contenido real —
+1. ✅ Statement de posicionamiento (sección 4) aprobado.
+2. Correr `system/arxiv_scout.py` (ver `linkedin-trend-scout-arxiv-architecture.md`)
+   desde un entorno con internet real para llenar el "slot de novedad" de cada
+   semana con 1+ paper real — pendiente, el script está escrito y probado contra
+   un fixture pero no contra la API en vivo.
+3. Recién con (2) resuelto se arma el calendario de contenido real —
    explícitamente fuera del alcance de este documento.
