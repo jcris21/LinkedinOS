@@ -80,7 +80,7 @@ flowchart TD
 
 | # | Skill | Modalidad | Patrón | Input | Output | Herramienta/MCP |
 |---|-------|-----------|--------|-------|--------|------------------|
-| A1 | `ai-positioning-foundation` *(reutiliza `positioning-content-engine-builder`)* | Skill | Planning | Perfil de Cris, ICP (Mid/Ent leaders) | Statement de posicionamiento + pilares + roadmap de piezas | — |
+| A1 | `ai-positioning-foundation` *(reutiliza `positioning-content-engine-builder`)* **— ✅ primera instancia en `first_principles.md`, pendiente de validación de Cris** | Skill | Planning | Perfil de Cris, ICP (Mid/Ent leaders), `lab.aileverest.online` | Statement de posicionamiento + 4 pilares + mapa semanal de un piloto de 1 mes (ver `first_principles.md`) | — |
 | A2 | `linkedin-brand-kit` *(nueva; apoya en `design:design-system` + `brand-voice:generate-guidelines`)* | Skill | — | Pilares de A1, assets existentes | Paleta, tipografía, plantilla de animación, tono de voz LinkedIn | Figma/Canva (opcional) |
 | B1 | `linkedin-trend-scout` **(nueva)** | Subagente | Tool Use + Research | Pilares, fecha | 3–5 ideas priorizadas con ángulo | WebSearch, share-of-model (opcional) |
 | B2 | `linkedin-hook-copywriter` **(nueva)** | Skill | — | Idea priorizada | 3 variantes de copy/hook on-brand | `brand-voice-enforcement` |
@@ -98,6 +98,11 @@ flowchart TD
 - **description:** "Escanea señales de la semana (noticias de IA aplicada a negocio, movimientos de competidores/voces del sector, preguntas recurrentes de la audiencia Mid/Enterprise) y devuelve 3–5 ideas de post priorizadas, cada una mapeada a un pilar de contenido."
 - **Guardrails:** nunca inventa datos/cifras; cada idea cita su fuente; se detiene a pedir aprobación del pilar si ninguna idea calza con los pilares vigentes.
 - **Condición de parada:** entrega las ideas y termina — no decide el copy final.
+- **Extensión — arXiv Paper Scout:** diseño de arquitectura completo en
+  `linkedin-trend-scout-arxiv-architecture.md` — especializa esta fuente de señales
+  para que cada semana del piloto de `first_principles.md` traiga al menos un
+  paper reciente de arXiv como señal de novedad, no solo contenido esperado.
+  Todavía no implementado (solo el plan/arquitectura).
 
 ### `linkedin-hook-copywriter`
 - **description:** "Convierte una idea priorizada en 3 variantes de hook/copy para thought-leadership B2B (ej. contraintuitivo, dato + insight, historia corta), aplicando brand-voice-enforcement."

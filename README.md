@@ -33,6 +33,13 @@ pedir aprobación de pilar) — revisar la spec corta en el blueprint antes de d
   spec completa del componente B3: arquetipos de diagrama, matching determinístico
   copy↔arquetipo, motor de animación (`offset-path` + captura frame-exacta), y el
   flujo de extracción de paleta/componentes desde imágenes de referencia "maestras".
+- [`docs/first_principles.md`](docs/first_principles.md) — primera instancia de A1:
+  descomposición del dominio en 4 pilares, pain points del ICP y mapa semanal de un
+  piloto de 1 mes (sin copy/calendario todavía — eso es trabajo de B1→B5).
+- [`docs/linkedin-trend-scout-arxiv-architecture.md`](docs/linkedin-trend-scout-arxiv-architecture.md) —
+  diseño de arquitectura (no implementado aún) para que B1 traiga señales de
+  novedad desde arXiv, filtradas por criterios explícitos, una por semana del
+  piloto.
 
 ## `system/` — motor de render (código real, no las imágenes/videos generados)
 
