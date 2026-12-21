@@ -1,56 +1,55 @@
 #!/usr/bin/env python3
 """
-arxiv_scout.py — extensión de B1 (linkedin-trend-scout): arXiv paper scout.
+arxiv_scout.py (v2) — extensión de B1 (linkedin-trend-scout): arXiv paper scout.
 
-Fetches candidatos de arXiv via la API oficial (export.arxiv.org/api/query, NO
-la UI de arxiv.org/search — esa ruta bloquea fetch programático por robots.txt),
-los puntúa contra 4 criterios explícitos/auditables, y escribe un research brief
-en markdown por semana. 100% automático y sin n8n: todo el scoring es basado en
-reglas (regex/keyword matching), no una llamada a un LLM, para que el criterio
-quede siempre inspeccionable — ver docs/linkedin-trend-scout-arxiv-architecture.md.
+v2 (2026-12-21), por decisión de Cris:
+  - Un solo pool compartido de arXiv (ya no 4 queries por pilar) — replica el
+    query/orden/tamaño de https://arxiv.org/search/?searchtype=all&query=ai+agent
+    (vía la API oficial, NO esa URL — robots.txt la bloquea para fetch
+    programático; ver docs/linkedin-trend-scout-arxiv-architecture.md sección 0).
+  - El scoring ya no es rule-based: una llamada a la API de Gemini evalúa cada
+    paper del pool contra los 4 pilares en una sola pasada (por lote, no 1
+    llamada por paper), devuelve un fit score + justificación por pilar, y
+    escribe el "resumen en mis palabras" directamente (ya no queda como TODO
+    manual).
+  - Sigue sin n8n: un solo script Python (+ el paquete `google-genai`).
 
-IMPORTANTE: este script necesita salir a internet real (export.arxiv.org). El
-sandbox de Claude Code donde se escribió este archivo NO tiene ese acceso (su
-allowlist de red no incluye arxiv.org) — correrlo desde tu propia máquina / VM /
-cron, no desde ese container.
+Requiere:
+  pip install google-genai
+  export GEMINI_API_KEY=...   (https://aistudio.google.com/apikey)
+
+IMPORTANTE — red: este script necesita salida real a export.arxiv.org Y a
+generativelanguage.googleapis.com. El sandbox donde se escribió no tiene
+ninguna de las dos (allowlist de red restringida) — se probó la lógica de
+parseo/ranking/output contra un fixture local + una respuesta de Gemini
+simulada. Correr esto desde tu propia máquina/VM con internet real.
 
 Uso:
-  python3 arxiv_scout.py --week 1
-  python3 arxiv_scout.py --all
-  python3 arxiv_scout.py --week 2 --days 21 --top 3
+  python3 arxiv_scout.py                    # usa todo lo de arxiv_scout_config.json
+  python3 arxiv_scout.py --max-results 100 --top 3
+  python3 arxiv_scout.py --sort date        # en vez de relevance
 """
 import argparse
 import json
 import os
-import re
+import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timedelta, timezone
 
 ATOM_NS = "{http://www.w3.org/2005/Atom}"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(HERE, "arxiv_scout_config.json")
 SEEN_PATH = os.path.join(HERE, "arxiv_seen.json")
-CACHE_DIR = os.path.join(HERE, "..", "docs", "research_briefs")
+OUT_DIR = os.path.join(HERE, "..", "docs", "research_briefs")
 
-# --- Criterios de scoring (ver sección 3 de la arquitectura) ---------------
+SORT_MAP = {"relevance": "relevance", "date": "submittedDate"}
 
-NOVELTY_PHRASES = [
-    "unlike prior", "unlike previous", "in contrast", "contrary to", "counter to",
-    "surprisingly", "we find that", "reveals that", "challenges the",
-    "for the first time", "despite", "contradicts", "overturns",
-]
-PRACTITIONER_PHRASES = [
-    "production", "deployed", "real-world", "benchmark", "evaluation",
-    "cost", "latency", "throughput", "roi", "productivity", "reliability",
-]
-SURVEY_MARKERS = ["survey", "a review of", "an overview of", "systematic review"]
-NUMBER_RE = re.compile(r"\b\d{1,3}(\.\d+)?\s?(%|percent|x faster|x speedup|times)\b", re.I)
 
+# --- Config / estado ---------------------------------------------------
 
 def load_config():
     with open(CONFIG_PATH, encoding="utf-8") as f:
@@ -69,14 +68,19 @@ def save_seen(seen):
         json.dump(sorted(seen), f, indent=2, ensure_ascii=False)
 
 
-def fetch_arxiv(search_query, max_results=100, retries=3, timeout=20):
+# --- arXiv: fetch + parseo (sin cambios de fondo respecto a v1) --------
+
+def fetch_arxiv(search_query, sort_by, max_results, retries=3, timeout=25):
     params = {
         "search_query": search_query,
-        "sortBy": "submittedDate",
-        "sortOrder": "descending",
         "start": "0",
         "max_results": str(max_results),
     }
+    if sort_by == "submittedDate":
+        params["sortBy"] = "submittedDate"
+        params["sortOrder"] = "descending"
+    # sort_by == "relevance" -> no se manda sortBy, la API ordena por
+    # relevancia por defecto (equivalente al order= vacío de arxiv.org/search).
     url = "http://export.arxiv.org/api/query?" + urllib.parse.urlencode(params)
     last_err = None
     for attempt in range(retries):
@@ -104,149 +108,235 @@ def parse_entries(xml_bytes):
             (a.findtext(f"{ATOM_NS}name", default="") or "").strip()
             for a in entry.findall(f"{ATOM_NS}author")
         ]
-        categories = [c.get("term") for c in entry.findall(f"{ATOM_NS}category")]
         link = next(
             (l.get("href") for l in entry.findall(f"{ATOM_NS}link") if l.get("type") == "text/html"),
             arxiv_id,
         )
         entries.append({
             "id": arxiv_id, "title": title, "summary": summary,
-            "published": published, "authors": authors,
-            "categories": categories, "link": link,
+            "published": published, "authors": authors, "link": link,
         })
     return entries
 
 
-def is_fresh(published_str, days):
+# --- Gemini: prompt + llamada + parseo de salida ------------------------
+
+GEMINI_PROMPT_TMPL = """Sos un analista que evalúa papers de arXiv para un \
+content scout de LinkedIn. Para cada paper de la lista, evaluá su fit contra \
+CADA uno de los 4 pilares de contenido, usando SOLO lo que dice el abstract \
+(nunca inventes datos que el abstract no respalda).
+
+PILARES:
+{pillars_block}
+
+Para cada pilar, puntuá 0-8 en estos 4 criterios (2 puntos c/u, máx 8):
+- relevancia_pilar: ¿el abstract realmente trata el tema del pilar?
+- novedad: ¿el abstract reporta un hallazgo/resultado concreto que contrasta \
+con trabajo previo, no solo "proponemos un framework"?
+- relevancia_lider: ¿conecta con una decisión de negocio o un costo/beneficio \
+medible, no solo interés puramente técnico?
+- anti_redundancia: 0 si es un survey/review genérico, 2 si no lo es.
+
+Para cada paper devolvé también:
+- resumen_propio: 2-3 líneas EN ESPAÑOL, parafraseado en tus propias palabras \
+(nunca copies frases del abstract tal cual, por derechos de autor).
+- angulo_novedad: 1 línea sobre qué aporta de nuevo/distinto a lo esperado.
+
+PAPERS:
+{papers_block}
+
+Devolvé SOLO un JSON (sin texto antes ni después, sin markdown) con esta forma \
+exacta:
+[
+  {{
+    "id": "<id del paper, igual al dado>",
+    "resumen_propio": "...",
+    "angulo_novedad": "...",
+    "fit": {{
+      "P1": {{"score": 0, "relevancia_pilar": 0, "novedad": 0, "relevancia_lider": 0, "anti_redundancia": 0, "justificacion": "..."}},
+      "P2": {{...}}, "P3": {{...}}, "P4": {{...}}
+    }}
+  }}
+]
+"score" = suma de los 4 sub-criterios de ese pilar (0-8). Un paper puede tener \
+buen fit con más de un pilar o con ninguno (en ese caso, score bajo en todos)."""
+
+
+def build_pillars_block(pillars):
+    return "\n".join(
+        f"- {p['id']} ({p['label']}): {p['description']}" for p in pillars
+    )
+
+
+def build_papers_block(entries):
+    lines = []
+    for e in entries:
+        lines.append(f"### id: {e['id']}\nTítulo: {e['title']}\nAbstract: {e['summary']}\n")
+    return "\n".join(lines)
+
+
+def call_gemini(prompt, model):
+    """Aislada en su propia función para poder mockearla en tests sin red."""
     try:
-        pub = datetime.strptime(published_str, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-    except ValueError:
-        return True  # fecha no parseable -> no descartar solo por esto
-    return (datetime.now(timezone.utc) - pub) <= timedelta(days=days)
+        from google import genai
+    except ImportError as e:
+        raise RuntimeError(
+            "Falta el paquete google-genai. Instalalo con: pip install google-genai"
+        ) from e
+    if not os.environ.get("GEMINI_API_KEY"):
+        raise RuntimeError("Falta la variable de entorno GEMINI_API_KEY.")
+    client = genai.Client()
+    resp = client.models.generate_content(
+        model=model,
+        contents=prompt,
+        config={"response_mime_type": "application/json"},
+    )
+    return resp.text
 
 
-def count_hits(text, phrases):
-    text = text.lower()
-    return sum(1 for p in phrases if p in text)
+def parse_gemini_json(raw_text):
+    text = raw_text.strip()
+    if text.startswith("```"):
+        text = text.strip("`")
+        if text.lower().startswith("json"):
+            text = text[4:]
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as e:
+        raise RuntimeError(
+            f"La respuesta de Gemini no fue JSON válido ({e}). Primeros 300 "
+            f"caracteres: {raw_text[:300]!r}"
+        ) from e
 
 
-def score_candidate(entry, pillar_keywords):
-    text = f"{entry['title']} {entry['summary']}".lower()
-
-    novelty_hits = count_hits(text, NOVELTY_PHRASES)
-    novelty = 2 if novelty_hits >= 2 else (1 if novelty_hits == 1 else 0)
-
-    practitioner_hits = count_hits(text, PRACTITIONER_PHRASES) + (1 if NUMBER_RE.search(text) else 0)
-    practitioner = 2 if practitioner_hits >= 2 else (1 if practitioner_hits == 1 else 0)
-
-    is_survey = any(m in text for m in SURVEY_MARKERS)
-    anti_redundancy = 0 if is_survey else 2
-
-    pillar_hits = count_hits(text, [k.lower() for k in pillar_keywords])
-    relevance = 2 if pillar_hits >= 3 else (1 if pillar_hits >= 1 else 0)
-
-    total = novelty + practitioner + anti_redundancy + relevance
-    return {
-        "total": total,
-        "breakdown": {
-            "relevancia_pilar": relevance,
-            "novedad": novelty,
-            "relevancia_lider": practitioner,
-            "anti_redundancia": anti_redundancy,
-        },
-    }
+def chunked(seq, size):
+    for i in range(0, len(seq), size):
+        yield seq[i:i + size]
 
 
-def build_brief(week_cfg, scored, threshold, top_n):
-    ranked = sorted(scored, key=lambda c: c["score"]["total"], reverse=True)
-    qualified = [c for c in ranked if c["score"]["total"] >= threshold]
-    chosen = qualified[:top_n]
-
-    lines = [f"# Candidatos arXiv — Semana {week_cfg['week']} ({week_cfg['pillar_label']})\n"]
-
-    if not chosen:
-        lines.append(
-            f"**Sin candidato que llegue al umbral ({threshold}/8).** No se inventa "
-            "uno: esto es lo mejor puntuado disponible, marcado explícitamente por "
-            "debajo del umbral — revisar a mano o ampliar el query.\n"
+def score_pool(entries, pillars, model, batch_size, gemini_fn=call_gemini):
+    annotations = {}
+    for batch in chunked(entries, batch_size):
+        prompt = GEMINI_PROMPT_TMPL.format(
+            pillars_block=build_pillars_block(pillars),
+            papers_block=build_papers_block(batch),
         )
-        chosen = ranked[:top_n]
+        raw = gemini_fn(prompt, model)
+        parsed = parse_gemini_json(raw)
+        for item in parsed:
+            annotations[item["id"]] = item
+    return annotations
 
-    for c in chosen:
-        e, s = c["entry"], c["score"]
-        below = " _(por debajo del umbral)_" if s["total"] < threshold else ""
+
+# --- Selección + output --------------------------------------------------
+
+def build_brief(pillar, entries_by_id, annotations, threshold, top_n):
+    ranked = sorted(
+        (a for a in annotations.values() if pillar["id"] in a.get("fit", {})),
+        key=lambda a: a["fit"][pillar["id"]]["score"],
+        reverse=True,
+    )
+    qualified = [a for a in ranked if a["fit"][pillar["id"]]["score"] >= threshold]
+    chosen = qualified[:top_n] if qualified else ranked[:top_n]
+
+    lines = [f"# Candidatos arXiv — Semana {pillar['week']} ({pillar['id']} — {pillar['label']})\n"]
+    if not qualified:
+        lines.append(
+            f"**Sin candidato que llegue al umbral ({threshold}/8).** No se "
+            "inventa uno: esto es lo mejor puntuado disponible, marcado "
+            "explícitamente por debajo del umbral.\n"
+        )
+
+    for a in chosen:
+        e = entries_by_id[a["id"]]
+        fit = a["fit"][pillar["id"]]
+        below = " _(por debajo del umbral)_" if fit["score"] < threshold else ""
         lines.append(f"## {e['title']}{below}")
         lines.append(f"- **arXiv ID / link:** {e['link']}")
         lines.append(f"- **Publicado:** {e['published']}")
         lines.append(f"- **Autores:** {', '.join(e['authors'][:4])}"
                       f"{' et al.' if len(e['authors']) > 4 else ''}")
-        preview = " ".join(e["summary"].split()[:15])
-        lines.append(f"- **Extracto (<15 palabras, no es el resumen):** \"{preview}…\"")
-        lines.append(
-            "- **Resumen (en mis palabras, no el abstract copiado):** "
-            "`[TODO: completar a mano — abstract completo en week_<n>_raw.json]`"
-        )
-        lines.append(f"- **Score:** {s['total']}/8 — {s['breakdown']}")
+        lines.append(f"- **Resumen (parafraseado por Gemini, revisar antes de usar):** {a['resumen_propio']}")
+        lines.append(f"- **Ángulo de novedad:** {a['angulo_novedad']}")
+        lines.append(f"- **Score:** {fit['score']}/8 — {fit['justificacion']}")
         lines.append("")
-
     return "\n".join(lines)
 
 
-def run_week(cfg, week_num, days, top_n, threshold, max_results):
-    week_cfg = next((w for w in cfg["weeks"] if w["week"] == week_num), None)
-    if week_cfg is None:
-        raise SystemExit(f"No hay configuración para la semana {week_num} en {CONFIG_PATH}")
+def run(cfg, max_results, sort_key, model, batch_size, top_n, threshold, query_override,
+        gemini_fn=call_gemini):
+    query = query_override or cfg["query"]
+    sort_by = SORT_MAP[sort_key]
 
-    print(f"[Semana {week_num}] query: {week_cfg['query']}")
-    xml_bytes = fetch_arxiv(week_cfg["query"], max_results=max_results)
+    print(f"[arXiv] query: {query} | sort: {sort_key} | max_results: {max_results}")
+    xml_bytes = fetch_arxiv(query, sort_by, max_results)
     entries = parse_entries(xml_bytes)
     print(f"  -> {len(entries)} resultados crudos")
 
     seen = load_seen()
-    fresh = [e for e in entries if e["id"] not in seen and is_fresh(e["published"], days)]
-    if not fresh:
-        print("  -> nada fresco/no-visto; usando el set completo (sin filtro de fecha) como fallback")
-        fresh = [e for e in entries if e["id"] not in seen]
+    pool = [e for e in entries if e["id"] not in seen]
+    print(f"  -> {len(pool)} nuevos (no vistos en corridas anteriores)")
+    if not pool:
+        print("  -> nada nuevo; usando el pool completo igual (todo ya fue visto antes)")
+        pool = entries
 
-    scored = [{"entry": e, "score": score_candidate(e, week_cfg["pillar_keywords"])} for e in fresh]
+    print(f"[Gemini] scoring {len(pool)} papers contra {len(cfg['pillars'])} pilares, "
+          f"en lotes de {batch_size}...")
+    annotations = score_pool(pool, cfg["pillars"], model, batch_size, gemini_fn=gemini_fn)
+    entries_by_id = {e["id"]: e for e in pool}
 
-    os.makedirs(CACHE_DIR, exist_ok=True)
-    brief_md = build_brief(week_cfg, scored, threshold, top_n)
-    out_path = os.path.join(CACHE_DIR, f"week_{week_num}_candidates.md")
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write(brief_md)
-    print(f"  -> brief escrito en {out_path}")
+    os.makedirs(OUT_DIR, exist_ok=True)
+    all_chosen_ids = set()
+    for pillar in cfg["pillars"]:
+        brief = build_brief(pillar, entries_by_id, annotations, threshold, top_n)
+        out_path = os.path.join(OUT_DIR, f"week_{pillar['week']}_candidates.md")
+        with open(out_path, "w", encoding="utf-8") as f:
+            f.write(brief)
+        print(f"  -> {out_path}")
 
-    cache_path = os.path.join(CACHE_DIR, f"week_{week_num}_raw.json")
-    with open(cache_path, "w", encoding="utf-8") as f:
-        json.dump([c["entry"] for c in scored], f, indent=2, ensure_ascii=False)
+        ranked_ids = sorted(
+            (a["id"] for a in annotations.values() if pillar["id"] in a.get("fit", {})),
+            key=lambda pid: annotations[pid]["fit"][pillar["id"]]["score"],
+            reverse=True,
+        )[:top_n]
+        all_chosen_ids.update(ranked_ids)
 
-    chosen_ids = [
-        c["entry"]["id"]
-        for c in sorted(scored, key=lambda c: c["score"]["total"], reverse=True)[:top_n]
-    ]
-    seen.update(chosen_ids)
+    raw_cache = os.path.join(OUT_DIR, "pool_raw.json")
+    with open(raw_cache, "w", encoding="utf-8") as f:
+        json.dump(
+            {"entries": entries_by_id, "annotations": annotations},
+            f, indent=2, ensure_ascii=False,
+        )
+
+    seen.update(all_chosen_ids)
     save_seen(seen)
-    return out_path
+    return all_chosen_ids
 
 
 def main():
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    g = ap.add_mutually_exclusive_group(required=True)
-    g.add_argument("--week", type=int, help="1-4")
-    g.add_argument("--all", action="store_true", help="corre las 4 semanas configuradas")
-    ap.add_argument("--days", type=int, default=14, help="ventana de frescura en días (default 14)")
-    ap.add_argument("--top", type=int, default=2, help="candidatos a seleccionar por semana (default 2)")
-    ap.add_argument("--threshold", type=int, default=5, help="umbral de calificación sobre 8 (default 5)")
-    ap.add_argument("--max-results", type=int, default=100, help="resultados a pedir a la API (default 100)")
+    ap.add_argument("--max-results", type=int, help="override de max_results del config")
+    ap.add_argument("--sort", choices=["relevance", "date"], help="override de sort del config")
+    ap.add_argument("--model", help="override del modelo de Gemini")
+    ap.add_argument("--batch-size", type=int, help="papers por llamada a Gemini")
+    ap.add_argument("--top", type=int, help="candidatos a elegir por pilar")
+    ap.add_argument("--threshold", type=int, help="umbral de calificación sobre 8")
+    ap.add_argument("--query", help="override del query de arXiv")
     args = ap.parse_args()
 
     cfg = load_config()
-    weeks = [args.week] if args.week else [w["week"] for w in cfg["weeks"]]
-    for w in weeks:
-        run_week(cfg, w, args.days, args.top, args.threshold, args.max_results)
+    run(
+        cfg,
+        max_results=args.max_results or cfg["max_results"],
+        sort_key=args.sort or cfg["sort"],
+        model=args.model or cfg["gemini_model"],
+        batch_size=args.batch_size or cfg["gemini_batch_size"],
+        top_n=args.top or cfg["top_n_per_pillar"],
+        threshold=args.threshold or cfg["threshold"],
+        query_override=args.query,
+    )
 
 
 if __name__ == "__main__":
