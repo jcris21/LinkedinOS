@@ -73,6 +73,28 @@ def ok_pill(text, accent="green"):
             f'color:{A["line"]}">\u2713 {text}</div>')
 
 
+def header(kicker, title, subtitle):
+    """Header del lenguaje "póster maestro" -- kicker en mayúsculas + título grande
+    en INK + subtítulo en MUT. Extraído tal cual de build_ring.py (ya entregado y
+    considerado la mejor versión hasta ahora): no es diseño nuevo, es la misma
+    pieza vuelta reusable para que deje de vivir solo en ese script."""
+    return f"""<div>
+  <div class="kick">{kicker}</div>
+  <h1>{title}</h1>
+  <div class="sub">{subtitle}</div>
+</div>"""
+
+
+def contrast_strip(label, before, after):
+    """Tira de contraste antes/ahora de una sola línea -- misma procedencia que
+    header(): extraída de build_ring.py, no inventada para esta integración."""
+    return f"""<div class="strip">
+  <div class="scell"><span class="stag" style="background:{a('orange','chip')};color:{a('orange')}">{label}</span></div>
+  <div class="scell" style="flex:1"><b>Antes:</b>&nbsp;{before}</div>
+  <div class="scell" style="flex:1;background:{a('green','tint')}"><b>Ahora:</b>&nbsp;{after}</div>
+</div>"""
+
+
 def journey(steps):
     """Barra de hitos: línea con punta de flecha, puntos en el color de su
     sección y check verde al final -- en el póster maestro es el hilo que
@@ -123,4 +145,17 @@ CSS = f"""
 .jlab {{ font-size:11px; color:{MUT}; white-space:nowrap; font-weight:600; }}
 .jline {{ flex:1; height:1.6px; background:{BORDER}; margin-top:5.7px; min-width:10px; }}
 .jarrow {{ color:{BORDER}; font-size:17px; line-height:.75; margin-top:1px; font-weight:900; }}
+
+.kick {{ font-family:'Inter Display',Inter,sans-serif; font-size:11.5px; font-weight:800;
+  letter-spacing:2.6px; color:{a('orange')}; }}
+h1 {{ font-family:'Inter Display',Inter,sans-serif; font-size:45px; font-weight:800;
+  letter-spacing:-1.7px; line-height:1.02; margin-top:4px; color:{INK}; }}
+.sub {{ font-size:17px; color:{MUT}; margin-top:5px; letter-spacing:-.2px; }}
+.strip {{ display:flex; align-items:stretch; border:1.4px solid {BORDER}; border-radius:11px;
+  background:#FFF; overflow:hidden; font-size:13px; flex:0 0 auto; }}
+.scell {{ padding:8px 14px; display:flex; align-items:center; gap:7px; flex:0 0 auto;
+  border-right:1.4px solid #E6EAF1; }}
+.scell:last-child {{ border-right:none; }}
+.stag {{ font-weight:800; font-size:11px; letter-spacing:.9px; text-transform:uppercase;
+  padding:3px 10px; border-radius:7px; white-space:nowrap; }}
 """

@@ -1,4 +1,6 @@
 import modules as m
+import graph as G
+import palette as P
 
 # títulos de sección por módulo -- el contenido puede sobrescribirlos vía
 # content["titles"]; si no hay, se usa este default (las referencias rotulan
@@ -38,10 +40,55 @@ class _Numbering:
         return self.i, color
 
 
+def _assemble_ring(content):
+    """G_ciclo_retroalimentado -- lenguaje del "póster maestro" (palette.py +
+    graph.py), no el de modules.py: header/footer/journey tienen su propia
+    forma (pill cards numeradas, panel punteado, journey con accent por color)
+    y no comparten el sistema de numeración/badge genérico de _Numbering, así
+    que arma su propio layout en vez de forzarlo dentro del bloque de abajo.
+    Devuelve (parts, extra_css) -- extra_css es el CSS de ESTA corrida (las
+    rutas `.pl{i}` del grafo), distinto cada vez, por eso no puede vivir en
+    theme.MASTER_CSS (que es fijo por tema, no por instancia)."""
+    graph_html, graph_css = G.ring_flow(
+        content["nodes"], content["center"], content["loop_label"],
+        accent=P.a(content.get("accent", "orange")),
+        close_accent=P.a(content.get("close_accent", "blue")),
+        gate=G.gate_block(*content["gate"]) if content.get("gate") else None,
+        gate_edge=content.get("gate_edge"),
+    )
+    parts = [P.header(content.get("kicker", ""), content["title"], content["subtitle"])]
+    if content.get("contrast"):
+        parts.append(P.contrast_strip(*content["contrast"]))
+
+    panel_html = (P.side_panel(*content["side_panel"]) if content.get("side_panel") else "")
+    parts.append(
+        f'<div style="display:flex;gap:13px;flex:1;min-height:0">{graph_html}'
+        f'<div style="flex:1;display:flex;flex-direction:column;gap:11px;min-height:0">'
+        f'{panel_html}</div></div>'
+    )
+    if content.get("cards"):
+        cols = len(content["cards"])
+        cards_html = "".join(P.pill_card(*c) for c in content["cards"])
+        parts.append(f'<div style="display:grid;grid-template-columns:repeat({cols},1fr);'
+                      f'gap:9px">{cards_html}</div>')
+    if content.get("metrics_row"):
+        parts.append(m.metrics_row(content["metrics_row"]))
+    if content.get("journey"):
+        parts.append(P.journey(content["journey"]))
+    parts.append(m.footer(content["author"], content["role"], content["refs"], content["cta"],
+                          content.get("avatar_b64")))
+    return parts, graph_css
+
+
 def assemble_known(chosen_key, content):
-    """Arma el HTML de un arquetipo YA conocido usando los módulos genéricos
-    -- incluso los arquetipos 'de catálogo' pasan por la misma librería que
-    usa el composer, para que todo el sistema sea una sola pieza auditable."""
+    """Arma el HTML de un arquetipo YA conocido. Devuelve (parts, extra_css);
+    extra_css es "" salvo para arquetipos cuyo CSS depende de la corrida (hoy,
+    solo G_ciclo_retroalimentado -- ver _assemble_ring). Los demás siguen
+    pasando por la misma librería genérica de modules.py, para que todo el
+    sistema sea una sola pieza auditable."""
+    if chosen_key == "G_ciclo_retroalimentado":
+        return _assemble_ring(content)
+
     parts = [m.header(content["title"], content["subtitle"], content.get("tagline"),
                       content.get("kicker"))]
     num = _Numbering()
@@ -77,7 +124,7 @@ def assemble_known(chosen_key, content):
         parts.append(m.journey_bar(num.titles))
     parts.append(m.footer(content["author"], content["role"], content["refs"], content["cta"],
                           content.get("avatar_b64")))
-    return parts
+    return parts, ""
 
 
 def compose_custom(signals, content, recurring_gaps=None):

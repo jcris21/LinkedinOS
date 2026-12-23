@@ -1,11 +1,18 @@
 """Paleta y envoltorio HTML compartidos por todos los módulos / arquetipos.
 
-Dos temas, mismo marco fijo (header/footer siguen dando identidad de marca):
+Tres temas, mismo marco fijo (header/footer siguen dando identidad de marca):
   - "dark"     -- el usado hasta ahora (fondo navy, texto claro)
   - "balanced" -- balance claro/oscuro: cuerpo del póster en tonos claros
                   (como el ejemplo real de +4200 likes), footer en navy
                   oscuro para anclar la identidad de marca entre posts.
+  - "master"   -- lenguaje del "póster maestro" (índigo/naranja muestreado en
+                  palette.py): pill cards, panel punteado, journey, y el grafo
+                  en anillo de graph.py. Antes solo vivía en build_ring.py; acá
+                  es un tema más, seleccionable por el arquetipo
+                  G_ciclo_retroalimentado (ver archetypes.py/composer.py).
 """
+import palette as P
+import graph as G
 
 PALETTE = {
     "cyan": "#2EE6F0", "green": "#3EE08C", "gold": "#FFC53D",
@@ -49,11 +56,36 @@ body.theme-balanced .m-footer-dark .mut { color:#9FB8CC !important; }
 body.theme-balanced .avatar { border-color:#2EE6F0 !important; }
 """
 
+# Mismo truco que BALANCED_CSS (overrides con !important sobre las clases que ya
+# pintan modules.header()/footer()/box), pero reemplazando la paleta navy/cian por
+# la índigo/naranja de palette.py, y agregando el propio CSS de pill_card/
+# side_panel/journey (palette.CSS) y del grafo en anillo (graph.GRAPH_CSS) --
+# así un arquetipo puede pedir este tema sin que build_ring.py deje de ser el
+# único lugar donde ese lenguaje visual funciona.
+MASTER_CSS = ("""
+body.theme-master { background:#DFE4EE !important; color:%(body)s !important;
+  --mut:%(mut)s !important; font-family:'Inter','Inter Display',sans-serif !important; }
+body.theme-master .canvas { background:%(page)s !important; gap:12px !important; }
+body.theme-master .box { background:#FFF !important; border:1.4px solid %(border)s !important;
+  box-shadow:none !important; border-radius:13px !important; }
+body.theme-master .m-footer-dark { background:%(deep)s !important; border-radius:12px !important; }
+body.theme-master .m-footer-dark .mut { color:#9BA9D6 !important; }
+body.theme-master .avatar { border-color:%(orange)s !important; }
+body.theme-master .gnode { --nb:%(orange)s55; --nac:%(orange_chip)s; }
+body.theme-master .gcenter { background:%(deep)s !important; }
+""" % {
+    "body": P.BODY, "mut": P.MUT, "page": P.PAGE, "border": P.BORDER,
+    "deep": P.DEEP, "orange": P.a("orange"), "orange_chip": P.a("orange", "chip"),
+}) + P.CSS + G.GRAPH_CSS
 
-def wrap(body_html, note=None, theme="dark"):
+
+def wrap(body_html, note=None, theme="dark", extra_css=""):
+    """extra_css: CSS por-instancia (p.ej. las rutas `.pl{i}{offset-path:path(...)}`
+    que graph.ring_flow() devuelve para ESTE póster puntual, distinto en cada
+    corrida) -- no es parte del tema, es parte de este render concreto."""
     note_html = f'<div class="gapnote">{note}</div>' if note else ""
-    extra = BALANCED_CSS if theme == "balanced" else ""
-    body_class = ' class="theme-balanced"' if theme == "balanced" else ""
+    extra = BALANCED_CSS if theme == "balanced" else MASTER_CSS if theme == "master" else ""
+    body_class = f' class="theme-{theme}"' if theme in ("balanced", "master") else ""
     return f"""<!DOCTYPE html><html><head><meta charset="UTF-8">
-<style>{BASE_CSS}{extra}</style></head>
+<style>{BASE_CSS}{extra}{extra_css}</style></head>
 <body{body_class}>{note_html}<div class="canvas">{body_html}</div></body></html>"""

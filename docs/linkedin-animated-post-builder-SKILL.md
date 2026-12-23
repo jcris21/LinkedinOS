@@ -75,8 +75,9 @@ Esa forma de la información es la que determina el arquetipo — no al revés.
 | **D — Framework / árbol de decisión** | El insight es una regla para decidir entre caminos ("si pasa X, hacé A; si pasa Y, hacé B") | Diamantes de decisión con ramas etiquetadas, termina en acciones concretas | Extrapolado — sin ejemplo de referencia todavía |
 | **E — Evolución / línea de tiempo** | El insight describe cómo algo cambió o maduró en el tiempo | Eventos ordenados horizontalmente, cada uno con mini-explicación y fecha/hito | ✅ Validado — probado con el roadmap de 4 etapas (paper 2), score 100/100 contra su propia definición |
 | **H — Hub / red de categorías acopladas** (aprendido, no estaba en el diseño original) | El insight es "un núcleo coordina/organiza N categorías satélite relacionadas entre sí, sin que una contenga a la otra" (ej. grafo multiagente con 5 subsistemas) | Nodo central con glow + N cajas satélite alrededor + franja de roles humanos + panel de hallazgos/métricas | ✅ Validado y **promovido** — 2 aprobaciones humanas (template dark original + reconfirmación con el matcher), ver 1.5 |
+| **G — Ciclo cerrado con retroalimentación** (aprendido, nació como script suelto) | El insight es un ciclo de N etapas (4-7) que se retroalimenta a sí mismo, con un punto de decisión real en algún paso (ej. "¿esto es crítico? sí → lo audita un humano / no → sigue automático") | Grafo en anillo (`graph.ring_flow()`) con pulso viajero sobre la ruta + gate de decisión + panel punteado de trampas + pill cards numeradas + journey final — lenguaje visual propio (tema `"master"`, índigo/naranja, `system/palette.py`), no el navy/cian de los demás | ✅ Validado y **promovido** — nació de `system/build_ring.py` (script independiente, la versión más pulida entregada hasta ahora), se integró al catálogo (`composer.assemble_known`, caso `ciclo_agentico_ring`, score 100/100) y acumuló sus 2 aprobaciones en `registry.json` |
 
-> C y D siguen siendo extrapolación sin caso real todavía. A, B, E y H ya están validados con contenido real de los dos papers de prueba. H nació de una composición manual (no estaba en el diseño original) y se promovió a arquetipo de catálogo tras su segunda aprobación — así es como se espera que crezca la librería en producción: por uso real, no por diseño anticipado.
+> C y D siguen siendo extrapolación sin caso real todavía. A, B, E, H y G ya están validados con contenido real. H y G nacieron de una composición/script manual (no estaban en el diseño original) y se promovieron a arquetipo de catálogo por uso real, no por diseño anticipado (ver 1.5-c y `composer._assemble_ring`).
 
 ### 1.4 Criterio de diseño visual flexible (no una librería cerrada de componentes)
 
@@ -207,7 +208,7 @@ Al comparar frame a frame los pósters generados contra los tres ejemplos reales
 
 **Regla de densidad:** las referencias meten ~40 elementos de información por póster; un layout con ~15 se ve vacío por más que esté bien alineado. Si el contenido no alcanza para llenar el canvas, el problema es el contenido, no el layout — antes de estirar cajas, agregar bullets, una anotación o una fila de métricas.
 
-### 1.4 Elementos no negociables (universales, en cualquier arquetipo)
+### 1.7 Elementos no negociables (universales, en cualquier arquetipo)
 1. Título + subtítulo que reformula el argumento completo (header del marco fijo).
 2. Un diagrama técnico real — con color-coding consistente entre diagrama y texto explicativo — nunca solo iconos decorativos.
 3. Byline con foto + nombre + CTA de follow (footer del marco fijo).

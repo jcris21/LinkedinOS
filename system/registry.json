@@ -233,15 +233,157 @@
       "gaps": [
         "ciclo_agentico:rechazado_por_humano"
       ]
+    },
+    {
+      "case_id": "ciclo_agentico_ring",
+      "ts": "2026-12-23T16:17:45.931736Z",
+      "best_proposed": "G_ciclo_retroalimentado",
+      "best_score": 100,
+      "chosen": "G_ciclo_retroalimentado",
+      "human_confirmed": true,
+      "composed_custom": false,
+      "gaps": []
+    },
+    {
+      "case_id": "roadmap",
+      "ts": "2026-12-23T16:19:15.477992Z",
+      "best_proposed": "E_linea_tiempo",
+      "best_score": 100,
+      "chosen": "E_linea_tiempo",
+      "human_confirmed": true,
+      "composed_custom": false,
+      "gaps": []
+    },
+    {
+      "case_id": "jerarquia",
+      "ts": "2026-12-23T16:19:16.839871Z",
+      "best_proposed": "B_jerarquia_capas",
+      "best_score": 90,
+      "chosen": "B_jerarquia_capas",
+      "human_confirmed": true,
+      "composed_custom": false,
+      "gaps": []
+    },
+    {
+      "case_id": "hub",
+      "ts": "2026-12-23T16:19:17.668078Z",
+      "best_proposed": "H_hub_red",
+      "best_score": 100,
+      "chosen": "H_hub_red",
+      "human_confirmed": true,
+      "composed_custom": false,
+      "gaps": []
+    },
+    {
+      "case_id": "topologias",
+      "ts": "2026-12-23T16:19:18.577556Z",
+      "best_proposed": "B_jerarquia_capas",
+      "best_score": 45,
+      "chosen": null,
+      "human_confirmed": false,
+      "composed_custom": true,
+      "gaps": [
+        "topologias:sin_arquetipo_de_catalogo"
+      ]
+    },
+    {
+      "case_id": "ciclo_agentico",
+      "ts": "2026-12-23T16:19:19.419392Z",
+      "best_proposed": "A_proceso_mejora",
+      "best_score": 65,
+      "chosen": null,
+      "human_confirmed": false,
+      "composed_custom": true,
+      "gaps": [
+        "ciclo_agentico:rechazado_por_humano"
+      ]
+    },
+    {
+      "case_id": "ciclo_agentico_ring",
+      "ts": "2026-12-23T16:19:20.350127Z",
+      "best_proposed": "G_ciclo_retroalimentado",
+      "best_score": 100,
+      "chosen": "G_ciclo_retroalimentado",
+      "human_confirmed": true,
+      "composed_custom": false,
+      "gaps": []
+    },
+    {
+      "case_id": "roadmap",
+      "ts": "2026-12-23T16:19:28.207982Z",
+      "best_proposed": "E_linea_tiempo",
+      "best_score": 100,
+      "chosen": "E_linea_tiempo",
+      "human_confirmed": true,
+      "composed_custom": false,
+      "gaps": []
+    },
+    {
+      "case_id": "jerarquia",
+      "ts": "2026-12-23T16:19:29.082590Z",
+      "best_proposed": "B_jerarquia_capas",
+      "best_score": 90,
+      "chosen": "B_jerarquia_capas",
+      "human_confirmed": true,
+      "composed_custom": false,
+      "gaps": []
+    },
+    {
+      "case_id": "hub",
+      "ts": "2026-12-23T16:19:29.959253Z",
+      "best_proposed": "H_hub_red",
+      "best_score": 100,
+      "chosen": "H_hub_red",
+      "human_confirmed": true,
+      "composed_custom": false,
+      "gaps": []
+    },
+    {
+      "case_id": "topologias",
+      "ts": "2026-12-23T16:19:30.840616Z",
+      "best_proposed": "B_jerarquia_capas",
+      "best_score": 45,
+      "chosen": null,
+      "human_confirmed": false,
+      "composed_custom": true,
+      "gaps": [
+        "topologias:sin_arquetipo_de_catalogo"
+      ]
+    },
+    {
+      "case_id": "ciclo_agentico",
+      "ts": "2026-12-23T16:19:31.703288Z",
+      "best_proposed": "A_proceso_mejora",
+      "best_score": 65,
+      "chosen": null,
+      "human_confirmed": false,
+      "composed_custom": true,
+      "gaps": [
+        "ciclo_agentico:rechazado_por_humano"
+      ]
+    },
+    {
+      "case_id": "ciclo_agentico_ring",
+      "ts": "2026-12-23T16:19:32.544260Z",
+      "best_proposed": "G_ciclo_retroalimentado",
+      "best_score": 100,
+      "chosen": "G_ciclo_retroalimentado",
+      "human_confirmed": true,
+      "composed_custom": false,
+      "gaps": []
     }
   ],
   "gap_counts": {
-    "topologias:sin_arquetipo_de_catalogo": 3,
-    "ciclo_agentico:rechazado_por_humano": 9
+    "topologias:sin_arquetipo_de_catalogo": 5,
+    "ciclo_agentico:rechazado_por_humano": 11
   },
   "learned_archetypes": {
     "H_hub_red": {
-      "approvals": 4,
+      "approvals": 6,
+      "promoted": true
+    },
+    "G_ciclo_retroalimentado": {
+      "approvals": 3,
       "promoted": true
     }
   }

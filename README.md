@@ -47,7 +47,9 @@ pedir aprobación de pilar) — revisar la spec corta en el blueprint antes de d
   vertical con gates, swimlanes rotadas, donuts de proporción, mini-diagramas de
   comparación, barras de confianza, doble flujo con puente). El tratamiento de esos
   gaps **no** es una librería de componentes nueva — es criterio explícito, ver
-  `linkedin-animated-post-builder-SKILL.md` §1.4.
+  `linkedin-animated-post-builder-SKILL.md` §1.4. El gap #10 (el grafo en anillo vivía
+  en un script suelto, `build_ring.py`) ya se cerró: es el arquetipo de catálogo
+  `G_ciclo_retroalimentado`, ver tabla de abajo.
 
 ## `system/` — motor de render (código real, no las imágenes/videos generados)
 
@@ -58,9 +60,9 @@ pedir aprobación de pilar) — revisar la spec corta en el blueprint antes de d
 | `modules.py` | Librería de bloques visuales reusables (header, hub, funnel, timeline, cards_grid, footer, etc.) |
 | `graph.py` | Motor v3: layout de grafo en anillo con rutas SVG reales y pulsos animados vía CSS `offset-path` |
 | `palette.py` | Vocabulario visual muestreado de referencias maestras: acentos, `pill_card`, `side_panel`, `journey` |
-| `theme.py` | Temas `dark` / `balanced` |
-| `cases.py` / `run_case.py` | Casos de prueba end-to-end por arquetipo |
-| `build_ring.py` | Ensambla un póster completo usando `graph.py` + `palette.py` |
+| `theme.py` | Temas `dark` / `balanced` / `master` (índigo-naranja, para el arquetipo `G_ciclo_retroalimentado`) |
+| `cases.py` / `run_case.py` | Casos de prueba end-to-end por arquetipo (incl. `ciclo_agentico_ring`, el grafo en anillo ya integrado al catálogo) |
+| `build_ring.py` | Script original del grafo en anillo — referencia histórica; el layout ya vive en `composer.py::_assemble_ring` |
 | `render_anim.py` | Captura frame-exacta (Playwright + Web Animations API) → Ken Burns (ffmpeg) |
 
 Los outputs generados (`out_*.html/png`, `*_kenburns.mp4`) no se versionan — son

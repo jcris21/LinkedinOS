@@ -225,7 +225,7 @@ trabajo de diagnóstico ya hecho:
 | 6, 7, 12 — donut, antes→después, barra de confianza | Pregunta de tensión (b), primera viñeta ("comparar varios valores" vs. "destacar uno") — decide forma lineal vs. radial por caso, con el snippet de `stroke-dasharray` como idioma, no función |
 | 8 — trail de puntos estático | Sigue siendo un ajuste chico y de bajo riesgo en `arc_path()`/`ring_flow()` si un post concreto lo necesita — no amerita criterio nuevo, es edición directa |
 | 9 — footer más denso que los referentes | No se toca sin un caso real que lo pida — ver principio (e) de §1.4, "menos piezas es mejor que más" |
-| 10 — nada conectado al matcher/composer | Resuelto por diseño: §1.4-c trata una pieza sin resolver exactamente como un arquetipo sin score suficiente (mismo gate humano de 1.5-b, mismo registro de gaps) — no necesita su propio archetype nuevo para existir |
+| 10 — nada conectado al matcher/composer | **Cerrado (2026-12-23):** `ring_flow()` + `palette.py` ya son el arquetipo de catálogo `G_ciclo_retroalimentado` (`archetypes.py`/`composer.py`, tema `"master"` en `theme.py`), seleccionable por el matcher como cualquier otro — ya no es un script suelto (`build_ring.py` queda como referencia histórica). Caso de prueba: `cases.py::ciclo_agentico_ring` (score 100/100, render validado) |
 | 14, 15, 16, 17 — snippet de código, callout anclado, card con mini-viz variable, checklist tintado | Cada uno es un snippet/ajuste puntual bajo §1.4-d, a usar la primera vez que un post real los necesite — no antes |
 
 No hay "orden de construcción" porque no hay nada que construir por adelantado: la
