@@ -59,6 +59,20 @@
           "kind": "propuesta",
           "quote": "we implemented the blueprint architecture to validate and showcase our proposal",
           "section": "VI Case Study: Agentic Employer"
+        },
+        {
+          "id": "f7",
+          "text": "El registro de agentes guarda metadatos de los agentes y permite buscar y planificar sobre ellos.",
+          "kind": "propuesta",
+          "quote": "serves as a metadata store for agents, and facilitates search and planning over agents using metadata",
+          "section": "IV Blueprint Architecture: Overview"
+        },
+        {
+          "id": "f8",
+          "text": "El planificador de tareas arma, a partir de lo que pide el usuario, un flujo de trabajo con los agentes del registro.",
+          "kind": "propuesta",
+          "quote": "given a user utterance, create a agentic workflow, utilizing agents in the registry",
+          "section": "IV Blueprint Architecture: Overview"
         }
       ],
       "numbers": [],

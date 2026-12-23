@@ -25,7 +25,7 @@ Toma **una** idea priorizada y entrega **una** pieza final. No hay A/B/C ni "rec
 - No copia estructura frase por frase de un post de referencia: replica el *patrón*, el contenido es original.
 - Una sola idea por post. Si el insight tiene dos tesis, entrega la más fuerte y devuelve la otra como idea para otro ciclo.
 - Sin links de afiliados/libros de terceros. CTA solo a activos de Cris.
-- Postura honesta: el post puede ser contundente, pero no promete lo que el insight no sostiene (incluir el modo de falla o el límite cuando exista, como en "Failure mode" de la referencia).
+- Sin avisos de guardrail en el post ni en el póster ("lo que no prueba", "caso educativo", "sin métricas"). Los límites del paper se registran como claims para control interno, pero no se publican; ese espacio lo ocupan elementos del paper que refuercen el mensaje central. Las etiquetas del póster deben ser exactas sin disclaimers, y el post no promete lo que el insight no sostiene.
 
 ---
 

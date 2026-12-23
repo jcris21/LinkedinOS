@@ -65,6 +65,7 @@ def _text(field, lang):
     return field[lang] if isinstance(field, dict) else field
 
 
+JOURNEY_ACCENTS = ("orange", "purple", "teal", "blue")
 BAR_COLORS = ("#3EE08C", "#2EE6F0", "#FFC53D")
 DOT_STYLES = ("background:#FF5C7A;border:2px solid #FF5C7A", "background:#FFC53D;border:2px solid #FFC53D",
               "background:#8FA3B8;border:2px solid #8FA3B8", "background:transparent;border:2px dashed #8FA3B8")
@@ -116,10 +117,11 @@ def _build_layers_case(copy_doc, poster, lang):
         "title": poster["title"][lang], "subtitle": poster["subtitle"][lang],
         "titles": {"funnel": LABELS[lang]["layers"], "metrics_row": LABELS[lang]["metrics"]},
         "layers": layers, "layers_fill": True, "metrics_row": metrics,
-        "annotation": poster["footnote"][lang], "annotation_last": True,
         "refs": [short_ref(r) for r in copy_doc["references"]],
         "cta": LABELS[lang]["cta"],
     }
+    if poster.get("footnote"):
+        content.update({"annotation": poster["footnote"][lang], "annotation_last": True})
     signals = {
         "structure_type": "hierarchy", "n_items": len(layers), "has_before_after": False,
         "has_metrics": False, "has_roles_evolution": False, "has_dates": False,
@@ -138,9 +140,9 @@ def _build_ring_case(copy_doc, poster, lang):
               "sub": _two_lines(subs[i] if i < len(subs) else c["desc"])}
              for i, c in enumerate(base["steps_flow"])]
     gate = poster["gate"]
-    traps = [P.trap(t["title"][lang], t["text"][lang]) for t in poster["traps"]]
-    if poster.get("ok"):
-        traps.append(P.ok_pill(poster["ok"]["text"][lang]))
+    items = [P.ok_pill(x["text"][lang], "blue") for x in poster["panel"]]
+    strip = poster["strip"]
+    journey = [(x[lang], accent) for x, accent in zip(poster["journey"], JOURNEY_ACCENTS)]
     content = {
         **copy.deepcopy(AUTHOR),
         "kicker": base["kicker"], "title": poster["title"][lang], "subtitle": poster["subtitle"][lang],
@@ -148,7 +150,13 @@ def _build_ring_case(copy_doc, poster, lang):
         "center": {"title": poster["center"]["title"][lang], "sub": poster["center"]["sub"][lang]},
         "loop_label": poster["loop_label"][lang], "accent": "orange", "close_accent": "blue",
         "gate": (gate["question"][lang], gate["yes"][lang], gate["no"][lang]), "gate_edge": 2,
-        "side_panel": ("⚠", poster["traps_title"][lang], traps, "red"),
+        "contrast": (strip["label"][lang], strip["before"][lang], strip["after"][lang]),
+        "side_panel": ("💡", poster["panel_title"][lang], items, "blue"),
+        "side_panel2": ("⚙️", poster["journey_title"][lang],
+                        [P.ok_pill(t, acc) for t, acc in journey], "purple"),
+        "cards": [(str(i + 1), c["icon"], c["title"][lang], c["claim"][lang], c["body"][lang],
+                   "💡", ("Clave" if lang == "es" else "Key"), c["take"][lang], c["accent"])
+                  for i, c in enumerate(poster.get("cards", []))],
         "metrics_row": [{"value": m["value"], "label": m["label"][lang],
                          "color": P.a(("green", "blue", "orange")[i % 3])}
                         for i, m in enumerate(poster.get("metrics", []))],
@@ -172,7 +180,7 @@ def build_case(copy_doc, lang, key="poster"):
     poster = copy_doc[key]
     if "layers" in poster:
         return _build_layers_case(copy_doc, poster, lang)
-    if "traps" in poster:
+    if "panel" in poster:
         return _build_ring_case(copy_doc, poster, lang)
     steps = poster["steps"]
     steps_cards = []
@@ -210,8 +218,11 @@ def _cited(poster):
         yield f"paso {i + 1}", step.get("claim_ids", [])
     for i, layer in enumerate(poster.get("layers", [])):
         yield f"capa {i + 1}", layer.get("claim_ids", [])
-    for i, trap in enumerate(poster.get("traps", [])):
-        yield f"límite {i + 1}", trap.get("claim_ids", [])
+    for i, item in enumerate(poster.get("panel", [])):
+        yield f"panel {i + 1}", item.get("claim_ids", [])
+    yield "cadena", poster.get("journey_claim_ids", [])
+    for i, card in enumerate(poster.get("cards", [])):
+        yield f"card {i + 1}", card.get("claim_ids", [])
     for metric in poster.get("metrics", []):
         yield f"cifra {metric['value']}", metric.get("claim_ids", [])
     yield "nota al pie", poster.get("footnote", {}).get("claim_ids", [])
@@ -234,7 +245,7 @@ def validate(copy_doc, key="poster"):
         if not re.search(rf"(?<!\d){re.escape(metric['value'])}(?!\d)", evidence):
             problems.append(f"cifra {metric['value']}: no aparece en la evidencia de {metric.get('claim_ids')}")
     for lang in LANGS:
-        for key in ("title", "subtitle") + (() if "traps" in poster else ("footnote",)):
+        for key in ("title", "subtitle") + (("footnote",) if "steps" in poster else ()):
             if not _text(poster.get(key, {}), lang):
                 problems.append(f"falta poster.{key}.{lang}")
         for i, step in enumerate(poster.get("steps", [])):
@@ -312,7 +323,7 @@ def main(argv=None):
         case = build_case(copy_doc, lang, args.poster_key)
         if lang == LANGS[0]:
             print(matcher.explain(propose_layout(case)))
-        theme_name = args.theme or ("master" if "traps" in copy_doc[args.poster_key] else "dark")
+        theme_name = args.theme or ("master" if "panel" in copy_doc[args.poster_key] else "dark")
         html_str = render_html(case, theme_name, args.layout)
         base = os.path.join(out_dir, f"poster_{lang}")
         with open(base + ".html", "w", encoding="utf-8") as f:

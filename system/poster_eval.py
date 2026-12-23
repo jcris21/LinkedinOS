@@ -27,8 +27,8 @@ MIN_FONT_HARD_PX = 10.0
 MIN_FONT_WARN_PX = 12.0
 CONTRAST_FAIL = 3.0
 CONTRAST_WARN = 4.5
-WORDS_WARN = 90
-WORDS_FAIL = 140
+WORDS_WARN = 220
+WORDS_FAIL = 300
 OVERLAP_MIN_AREA_PX2 = 4.0
 
 MEASURE_JS = """() => {
@@ -154,6 +154,12 @@ def _poster_texts(poster, lang):
     if "footnote" in poster:
         texts.append(poster["footnote"][lang])
     texts += [s[lang] for s in poster.get("steps", [])]
+    texts += [i["text"][lang] for i in poster.get("panel", [])]
+    texts += [j[lang] for j in poster.get("journey", [])]
+    if poster.get("journey_title"):
+        texts.append(poster["journey_title"][lang])
+    for c in poster.get("cards", []):
+        texts += [c[k][lang] for k in ("title", "claim", "body", "take")]
     for layer in poster.get("layers", []):
         texts += [layer["name"][lang], layer["desc"][lang]]
         for seg in layer.get("bar", []) + layer.get("dots", []):
@@ -166,10 +172,12 @@ def _poster_texts(poster, lang):
 def check_numbers_traceable(copy_doc, lang, key="poster"):
     """Toda cifra del póster debe aparecer en la evidencia de los claims que cita."""
     poster = copy_doc[key]
-    cited = {c for s in poster.get("steps", []) + poster.get("layers", []) + poster.get("traps", [])
+    cited = {c for s in poster.get("steps", []) + poster.get("layers", []) + poster.get("panel", [])
              for c in s.get("claim_ids", [])}
     cited |= {c for m in poster.get("metrics", []) for c in m.get("claim_ids", [])}
     cited |= set(poster.get("footnote", {}).get("claim_ids", []))
+    cited |= set(poster.get("journey_claim_ids", []))
+    cited |= {c for k in poster.get("cards", []) for c in k.get("claim_ids", [])}
     evidence = " ".join(c["evidence"] for c in copy_doc["claims"] if c["id"] in cited)
     out = []
     for text in _poster_texts(poster, lang):

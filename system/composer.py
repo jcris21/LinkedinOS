@@ -62,6 +62,8 @@ def _assemble_ring(content):
         parts.append(P.contrast_strip(*content["contrast"]))
 
     panel_html = (P.side_panel(*content["side_panel"]) if content.get("side_panel") else "")
+    if content.get("side_panel2"):
+        panel_html += P.side_panel(*content["side_panel2"])
     parts.append(
         f'<div style="display:flex;gap:13px;flex:1;min-height:0">{graph_html}'
         f'<div style="flex:1;display:flex;flex-direction:column;gap:11px;min-height:0">'
@@ -70,7 +72,7 @@ def _assemble_ring(content):
     if content.get("cards"):
         cols = len(content["cards"])
         cards_html = "".join(P.pill_card(*c) for c in content["cards"])
-        parts.append(f'<div style="display:grid;grid-template-columns:repeat({cols},1fr);'
+        parts.append(f'<div style="display:grid;grid-template-columns:repeat({cols},1fr);margin-top:16px;'
                       f'gap:9px">{cards_html}</div>')
     if content.get("metrics_row"):
         parts.append(m.metrics_row(content["metrics_row"]))

@@ -5,7 +5,7 @@
   "dimensions": {
     "legibilidad": {
       "status": "fail",
-      "findings": 34
+      "findings": 48
     },
     "simpleza": {
       "status": "warn",
@@ -29,8 +29,8 @@
     }
   },
   "stats": {
-    "elements": 49,
-    "words": 133
+    "elements": 76,
+    "words": 251
   },
   "findings": [
     {
@@ -43,57 +43,99 @@
     {
       "check": "tamano_fuente",
       "severity": "warn",
-      "detail": "10.0px < 12.0px (ilegible en móvil al reducir el póster)",
-      "element": "span: '✕'",
+      "detail": "11.0px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "span: 'EL ORDEN'",
       "fix": "subir a 12px o más"
     },
     {
       "check": "tamano_fuente",
       "severity": "warn",
       "detail": "11.5px < 12.0px (ilegible en móvil al reducir el póster)",
-      "element": "div: 'Se autoclasificó.'",
-      "fix": "subir a 12px o más"
-    },
-    {
-      "check": "tamano_fuente",
-      "severity": "warn",
-      "detail": "10.0px < 12.0px (ilegible en móvil al reducir el póster)",
-      "element": "span: '✕'",
+      "element": "span: '1'",
       "fix": "subir a 12px o más"
     },
     {
       "check": "tamano_fuente",
       "severity": "warn",
       "detail": "11.5px < 12.0px (ilegible en móvil al reducir el póster)",
-      "element": "div: 'Dominio simple, educativo.'",
-      "fix": "subir a 12px o más"
-    },
-    {
-      "check": "tamano_fuente",
-      "severity": "warn",
-      "detail": "10.0px < 12.0px (ilegible en móvil al reducir el póster)",
-      "element": "span: '✕'",
+      "element": "span: '💡'",
       "fix": "subir a 12px o más"
     },
     {
       "check": "tamano_fuente",
       "severity": "warn",
       "detail": "11.5px < 12.0px (ilegible en móvil al reducir el póster)",
-      "element": "div: 'Paridad final pendiente.'",
-      "fix": "subir a 12px o más"
-    },
-    {
-      "check": "tamano_fuente",
-      "severity": "warn",
-      "detail": "10.0px < 12.0px (ilegible en móvil al reducir el póster)",
-      "element": "span: '✕'",
+      "element": "b: 'Clave:'",
       "fix": "subir a 12px o más"
     },
     {
       "check": "tamano_fuente",
       "severity": "warn",
       "detail": "11.5px < 12.0px (ilegible en móvil al reducir el póster)",
-      "element": "div: 'Solo diseño de referencia.'",
+      "element": "div: '💡\\nClave:\\n\\xa0el estado de cada dato es visi'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.5px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "span: '2'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.5px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "span: '💡'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.5px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "b: 'Clave:'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.5px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "div: '💡\\nClave:\\n\\xa0una persona resuelve lo que la'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.5px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "span: '3'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.5px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "span: '💡'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.5px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "b: 'Clave:'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.5px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "div: '💡\\nClave:\\n\\xa0orquestar ya sobre una base do'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.0px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "div: 'afirmaciones clasificadas'",
       "fix": "subir a 12px o más"
     },
     {
@@ -101,13 +143,6 @@
       "severity": "warn",
       "detail": "11.0px < 12.0px (ilegible en móvil al reducir el póster)",
       "element": "div: 'vacíos registrados'",
-      "fix": "subir a 12px o más"
-    },
-    {
-      "check": "tamano_fuente",
-      "severity": "warn",
-      "detail": "11.0px < 12.0px (ilegible en móvil al reducir el póster)",
-      "element": "div: 'escenarios de paridad (Gherkin)'",
       "fix": "subir a 12px o más"
     },
     {
@@ -133,6 +168,13 @@
     },
     {
       "check": "contraste",
+      "severity": "fail",
+      "detail": "ratio 2.50 < 3.0",
+      "element": "span: 'EL ORDEN'",
+      "fix": "aclarar el texto u oscurecer el fondo"
+    },
+    {
+      "check": "contraste",
       "severity": "warn",
       "detail": "ratio 4.42 < 4.5",
       "element": "div: 'documenta'",
@@ -141,85 +183,141 @@
     {
       "check": "contraste",
       "severity": "warn",
-      "detail": "ratio 3.38 < 4.5",
-      "element": "span: '⚠'",
+      "detail": "ratio 4.16 < 4.5",
+      "element": "span: '💡'",
       "fix": "subir el contraste"
     },
     {
       "check": "contraste",
       "severity": "warn",
-      "detail": "ratio 3.38 < 4.5",
-      "element": "div: '⚠\\nLo que el paper no prueba'",
+      "detail": "ratio 4.16 < 4.5",
+      "element": "div: '💡\\nPor qué primero'",
+      "fix": "subir el contraste"
+    },
+    {
+      "check": "contraste",
+      "severity": "warn",
+      "detail": "ratio 3.34 < 4.5",
+      "element": "div: '✓ reglas de años'",
+      "fix": "subir el contraste"
+    },
+    {
+      "check": "contraste",
+      "severity": "warn",
+      "detail": "ratio 3.34 < 4.5",
+      "element": "div: '✓ spec honesta > doc fluida'",
+      "fix": "subir el contraste"
+    },
+    {
+      "check": "contraste",
+      "severity": "warn",
+      "detail": "ratio 3.34 < 4.5",
+      "element": "div: '✓ doc errónea daña al LLM'",
+      "fix": "subir el contraste"
+    },
+    {
+      "check": "contraste",
+      "severity": "warn",
+      "detail": "ratio 3.34 < 4.5",
+      "element": "div: '✓ 53 escenarios de paridad'",
+      "fix": "subir el contraste"
+    },
+    {
+      "check": "contraste",
+      "severity": "warn",
+      "detail": "ratio 4.37 < 4.5",
+      "element": "span: '⚙️'",
+      "fix": "subir el contraste"
+    },
+    {
+      "check": "contraste",
+      "severity": "warn",
+      "detail": "ratio 4.37 < 4.5",
+      "element": "div: '⚙️\\nQué orquesta después'",
       "fix": "subir el contraste"
     },
     {
       "check": "contraste",
       "severity": "fail",
-      "detail": "ratio 2.83 < 3.0",
-      "element": "span: '✕'",
+      "detail": "ratio 2.50 < 3.0",
+      "element": "div: '✓ Registro de agentes'",
       "fix": "aclarar el texto u oscurecer el fondo"
     },
     {
       "check": "contraste",
       "severity": "warn",
-      "detail": "ratio 3.92 < 4.5",
-      "element": "div: '✕\\nSin auditoría externa'",
+      "detail": "ratio 3.59 < 4.5",
+      "element": "div: '✓ Registro de datos'",
       "fix": "subir el contraste"
     },
     {
       "check": "contraste",
       "severity": "fail",
-      "detail": "ratio 2.83 < 3.0",
-      "element": "span: '✕'",
+      "detail": "ratio 2.70 < 3.0",
+      "element": "div: '✓ Planificador'",
       "fix": "aclarar el texto u oscurecer el fondo"
     },
     {
       "check": "contraste",
       "severity": "warn",
-      "detail": "ratio 3.92 < 4.5",
-      "element": "div: '✕\\nUn solo caso'",
-      "fix": "subir el contraste"
-    },
-    {
-      "check": "contraste",
-      "severity": "fail",
-      "detail": "ratio 2.83 < 3.0",
-      "element": "span: '✕'",
-      "fix": "aclarar el texto u oscurecer el fondo"
-    },
-    {
-      "check": "contraste",
-      "severity": "warn",
-      "detail": "ratio 3.92 < 4.5",
-      "element": "div: '✕\\nCorte sin terminar'",
-      "fix": "subir el contraste"
-    },
-    {
-      "check": "contraste",
-      "severity": "fail",
-      "detail": "ratio 2.83 < 3.0",
-      "element": "span: '✕'",
-      "fix": "aclarar el texto u oscurecer el fondo"
-    },
-    {
-      "check": "contraste",
-      "severity": "warn",
-      "detail": "ratio 3.92 < 4.5",
-      "element": "div: '✕\\nBlueprint sin métricas'",
+      "detail": "ratio 3.34 < 4.5",
+      "element": "div: '✓ Coordinador'",
       "fix": "subir el contraste"
     },
     {
       "check": "contraste",
       "severity": "warn",
       "detail": "ratio 3.31 < 4.5",
-      "element": "div: '10'",
+      "element": "span: '1'",
+      "fix": "subir el contraste"
+    },
+    {
+      "check": "contraste",
+      "severity": "fail",
+      "detail": "ratio 2.99 < 3.0",
+      "element": "span: 'Se documenta'",
+      "fix": "aclarar el texto u oscurecer el fondo"
+    },
+    {
+      "check": "contraste",
+      "severity": "fail",
+      "detail": "ratio 2.99 < 3.0",
+      "element": "span: '2'",
+      "fix": "aclarar el texto u oscurecer el fondo"
+    },
+    {
+      "check": "contraste",
+      "severity": "fail",
+      "detail": "ratio 2.50 < 3.0",
+      "element": "span: 'Se decide'",
+      "fix": "aclarar el texto u oscurecer el fondo"
+    },
+    {
+      "check": "contraste",
+      "severity": "warn",
+      "detail": "ratio 4.42 < 4.5",
+      "element": "span: '3'",
+      "fix": "subir el contraste"
+    },
+    {
+      "check": "contraste",
+      "severity": "warn",
+      "detail": "ratio 3.34 < 4.5",
+      "element": "span: 'Se orquesta'",
+      "fix": "subir el contraste"
+    },
+    {
+      "check": "contraste",
+      "severity": "warn",
+      "detail": "ratio 3.31 < 4.5",
+      "element": "div: '517'",
       "fix": "subir el contraste"
     },
     {
       "check": "contraste",
       "severity": "warn",
       "detail": "ratio 4.42 < 4.5",
-      "element": "div: '53'",
+      "element": "div: '10'",
       "fix": "subir el contraste"
     },
     {
@@ -261,20 +359,20 @@
       "check": "recorte",
       "severity": "fail",
       "detail": "texto cortado por su contenedor",
-      "element": "div: '10'",
+      "element": "div: '517'",
       "fix": "acortar el texto o ampliar el contenedor"
     },
     {
       "check": "recorte",
       "severity": "fail",
       "detail": "texto cortado por su contenedor",
-      "element": "div: '53'",
+      "element": "div: '10'",
       "fix": "acortar el texto o ampliar el contenedor"
     },
     {
       "check": "simpleza",
       "severity": "warn",
-      "detail": "133 palabras > 90",
+      "detail": "251 palabras > 220",
       "element": "póster",
       "fix": "recortar texto secundario"
     }

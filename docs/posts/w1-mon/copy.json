@@ -237,6 +237,42 @@
       "evidence": "Final parity and cutover were not completed in this version of the study",
       "section": "8 Conclusion",
       "kind": "limite"
+    },
+    {
+      "id": "c14",
+      "text": "El registro de agentes del Blueprint guarda metadatos de los agentes y permite buscar y planificar sobre ellos.",
+      "paper_id": "2504.08148v1",
+      "digest_ref": "2504.08148v1:f7",
+      "evidence": "serves as a metadata store for agents, and facilitates search and planning over agents using metadata",
+      "section": "IV Blueprint Architecture: Overview",
+      "kind": "propuesta"
+    },
+    {
+      "id": "c15",
+      "text": "El planificador de tareas del Blueprint arma un flujo de trabajo con los agentes del registro a partir de lo que pide el usuario.",
+      "paper_id": "2504.08148v1",
+      "digest_ref": "2504.08148v1:f8",
+      "evidence": "given a user utterance, create a agentic workflow, utilizing agents in the registry",
+      "section": "IV Blueprint Architecture: Overview",
+      "kind": "propuesta"
+    },
+    {
+      "id": "c16",
+      "text": "El paper cita un trabajo ajeno: la documentación incorrecta perjudica la comprensión de código de los LLM; la ausente o incompleta no necesariamente.",
+      "paper_id": "2605.18684v1",
+      "digest_ref": "2605.18684v1:f5",
+      "evidence": "incorrect documentation can harm LLM code understanding, while missing or incomplete documentation does not necessarily produce the same type of harm",
+      "section": "2 Background and Related Work",
+      "kind": "resultado_medido"
+    },
+    {
+      "id": "c17",
+      "text": "Los sistemas heredados concentran reglas de negocio, decisiones y excepciones operativas acumuladas durante años.",
+      "paper_id": "2605.18684v1",
+      "digest_ref": "2605.18684v1:f1",
+      "evidence": "they concentrate business rules, architectural decisions, operational exceptions, data conventions, and usage flows accumulated over years of maintenance, modernization, and evolution",
+      "section": "1 Introduction",
+      "kind": "argumento"
     }
   ],
   "references": [
@@ -387,8 +423,9 @@
         },
         "claim_ids": [
           "c7",
-          "c12",
-          "c8"
+          "c14",
+          "c15",
+          "c12"
         ],
         "future": true
       }
@@ -414,17 +451,7 @@
           "c11"
         ]
       }
-    ],
-    "footnote": {
-      "es": "Caso educativo (cajero COBOL a Go), parcial, sin auditoría externa. Blueprint: diseño sin métricas.",
-      "en": "Educational case (COBOL ATM to Go), partial, no external audit. Blueprint: design with no metrics.",
-      "claim_ids": [
-        "c4",
-        "c5",
-        "c13",
-        "c8"
-      ]
-    }
+    ]
   },
   "poster_ring": {
     "title": {
@@ -471,65 +498,17 @@
         "c9"
       ]
     },
-    "traps_title": {
-      "es": "Lo que el paper no prueba",
-      "en": "What the paper doesn't prove"
-    },
-    "traps": [
-      {
-        "title": {
-          "es": "Sin auditoría externa",
-          "en": "No external audit"
-        },
-        "text": {
-          "es": "Se autoclasificó.",
-          "en": "It graded itself."
-        },
-        "claim_ids": [
-          "c4"
-        ]
-      },
-      {
-        "title": {
-          "es": "Un solo caso",
-          "en": "A single case"
-        },
-        "text": {
-          "es": "Dominio simple, educativo.",
-          "en": "Simple, educational domain."
-        },
-        "claim_ids": [
-          "c5"
-        ]
-      },
-      {
-        "title": {
-          "es": "Corte sin terminar",
-          "en": "Cutover unfinished"
-        },
-        "text": {
-          "es": "Paridad final pendiente.",
-          "en": "Final parity pending."
-        },
-        "claim_ids": [
-          "c13"
-        ]
-      },
-      {
-        "title": {
-          "es": "Blueprint sin métricas",
-          "en": "Blueprint, no metrics"
-        },
-        "text": {
-          "es": "Solo diseño de referencia.",
-          "en": "Reference design only."
-        },
-        "claim_ids": [
-          "c8"
-        ]
-      }
-    ],
     "metrics": [
+      {
+        "value": "517",
+        "label": {
+          "es": "afirmaciones clasificadas",
+          "en": "claims classified"
+        },
+        "claim_ids": [
+          "c1"
+        ]
+      },
       {
         "value": "10",
         "label": {
@@ -538,16 +517,6 @@
         },
         "claim_ids": [
           "c10"
-        ]
-      },
-      {
-        "value": "53",
-        "label": {
-          "es": "escenarios de paridad (Gherkin)",
-          "en": "parity scenarios (Gherkin)"
-        },
-        "claim_ids": [
-          "c11"
         ]
       }
     ],
@@ -568,6 +537,163 @@
         "es": "queda documentada",
         "en": "documented"
       }
-    ]
+    ],
+    "strip": {
+      "label": {
+        "es": "El orden",
+        "en": "The order"
+      },
+      "before": {
+        "es": "orquestar lo no escrito",
+        "en": "orchestrate the unwritten"
+      },
+      "after": {
+        "es": "documentar, luego orquestar",
+        "en": "document, then orchestrate"
+      }
+    },
+    "panel_title": {
+      "es": "Por qué primero",
+      "en": "Why first"
+    },
+    "panel": [
+      {
+        "text": {
+          "es": "reglas de años",
+          "en": "years of rules"
+        },
+        "claim_ids": [
+          "c17"
+        ]
+      },
+      {
+        "text": {
+          "es": "spec honesta > doc fluida",
+          "en": "honest spec > fluent docs"
+        },
+        "claim_ids": [
+          "c6"
+        ]
+      },
+      {
+        "text": {
+          "es": "doc errónea daña al LLM",
+          "en": "wrong docs harm the LLM"
+        },
+        "claim_ids": [
+          "c16"
+        ]
+      },
+      {
+        "text": {
+          "es": "53 escenarios de paridad",
+          "en": "53 parity scenarios"
+        },
+        "claim_ids": [
+          "c11"
+        ]
+      }
+    ],
+    "journey": [
+      {
+        "es": "Registro de agentes",
+        "en": "Agent registry"
+      },
+      {
+        "es": "Registro de datos",
+        "en": "Data registry"
+      },
+      {
+        "es": "Planificador",
+        "en": "Planner"
+      },
+      {
+        "es": "Coordinador",
+        "en": "Coordinator"
+      }
+    ],
+    "journey_claim_ids": [
+      "c14",
+      "c7",
+      "c15",
+      "c12"
+    ],
+    "cards": [
+      {
+        "icon": "✅",
+        "accent": "green",
+        "claim_ids": [
+          "c1"
+        ],
+        "title": {
+          "es": "Se documenta",
+          "en": "Documented"
+        },
+        "claim": {
+          "es": "490 confirmadas · 24 inferidas · 3 vacíos",
+          "en": "490 confirmed · 24 inferred · 3 gaps"
+        },
+        "body": {
+          "es": "De 517 afirmaciones, cada una queda clasificada según su evidencia.",
+          "en": "Of 517 claims, each one is classified by its evidence."
+        },
+        "take": {
+          "es": "el estado de cada dato es visible",
+          "en": "the status of every fact is visible"
+        }
+      },
+      {
+        "icon": "🧭",
+        "accent": "orange",
+        "claim_ids": [
+          "c10"
+        ],
+        "title": {
+          "es": "Se decide",
+          "en": "Decided"
+        },
+        "claim": {
+          "es": "10 vacíos: 3 críticos, 3 moderados",
+          "en": "10 gaps: 3 critical, 3 moderate"
+        },
+        "body": {
+          "es": "Más 2 cosméticos y 2 fuera de alcance, ordenados por severidad.",
+          "en": "Plus 2 cosmetic and 2 out of scope, ranked by severity."
+        },
+        "take": {
+          "es": "una persona resuelve lo que la IA no puede",
+          "en": "a person resolves what the AI cannot"
+        }
+      },
+      {
+        "icon": "⚙️",
+        "accent": "blue",
+        "claim_ids": [
+          "c14",
+          "c15",
+          "c12"
+        ],
+        "title": {
+          "es": "Se orquesta",
+          "en": "Orchestrated"
+        },
+        "claim": {
+          "es": "Registro, planificador y coordinador",
+          "en": "Registry, planner and coordinator"
+        },
+        "body": {
+          "es": "El registro guarda metadatos de agentes, el planificador arma el flujo y el coordinador sigue tiempo, calidad y costo.",
+          "en": "The registry stores agent metadata, the planner builds the workflow and the coordinator tracks time, quality and cost."
+        },
+        "take": {
+          "es": "orquestar ya sobre una base documentada",
+          "en": "orchestrate on a documented base"
+        }
+      }
+    ],
+    "journey_title": {
+      "es": "Qué orquesta después",
+      "en": "What orchestrates next"
+    }
   }
 }

@@ -5,7 +5,7 @@
   "dimensions": {
     "legibilidad": {
       "status": "fail",
-      "findings": 16
+      "findings": 15
     },
     "simpleza": {
       "status": "warn",
@@ -29,8 +29,8 @@
     }
   },
   "stats": {
-    "elements": 39,
-    "words": 137
+    "elements": 38,
+    "words": 123
   },
   "findings": [
     {
@@ -66,13 +66,6 @@
       "severity": "warn",
       "detail": "11.0px < 12.0px (ilegible en móvil al reducir el póster)",
       "element": "div: 'escenarios de paridad (Gherkin)'",
-      "fix": "subir a 12px o más"
-    },
-    {
-      "check": "tamano_fuente",
-      "severity": "warn",
-      "detail": "11.5px < 12.0px (ilegible en móvil al reducir el póster)",
-      "element": "div: 'Caso educativo (cajero COBOL a Go), parc'",
       "fix": "subir a 12px o más"
     },
     {
@@ -148,7 +141,7 @@
     {
       "check": "simpleza",
       "severity": "warn",
-      "detail": "137 palabras > 90",
+      "detail": "123 palabras > 90",
       "element": "póster",
       "fix": "recortar texto secundario"
     }
