@@ -33,10 +33,13 @@ PILLAR_NAMES = {"P1": "AGENTES A PRODUCCIÓN", "P2": "MULTIAGENTE CON CRITERIO",
                 "P3": "GROUNDING REAL", "P4": "ROI Y GOBERNANZA"}
 STEP_STYLE = (("✅", "#3EE08C"), ("🔎", "#2EE6F0"), ("❓", "#FFC53D"), ("🧑", "#D9661E"))
 METRIC_COLORS = ("#3EE08C", "#2EE6F0", "#FFC53D")
+LAYER_COLORS = ("#3EE08C", "#FFC53D", "#2EE6F0")
 LABELS = {
     "es": {"cards": "Del código a la decisión", "metrics": "El caso de prueba",
+           "layers": "Tres capas, en orden", "layer": "CAPA",
            "cta": "Lee el análisis completo →"},
     "en": {"cards": "From code to decision", "metrics": "The test case",
+           "layers": "Three layers, in order", "layer": "LAYER",
            "cta": "Read the full analysis →"},
 }
 
@@ -61,11 +64,77 @@ def _text(field, lang):
     return field[lang] if isinstance(field, dict) else field
 
 
-def build_case(copy_doc, lang):
+BAR_COLORS = ("#3EE08C", "#2EE6F0", "#FFC53D")
+DOT_STYLES = ("background:#FF5C7A;border:2px solid #FF5C7A", "background:#FFC53D;border:2px solid #FFC53D",
+              "background:#8FA3B8;border:2px solid #8FA3B8", "background:transparent;border:2px dashed #8FA3B8")
+
+
+def _legend(items, colors, lang):
+    return "".join(f'<span style="margin:0 10px"><b style="color:{colors[i % len(colors)]}">{s["n"]}</b> '
+                   f'{s["label"][lang]}</span>' for i, s in enumerate(items))
+
+
+def _bar_html(segments, lang):
+    """Barra segmentada A ESCALA: el ancho de cada tramo es proporcional a su cantidad."""
+    segs = "".join(f'<div style="flex:{s["n"]} 1 0;min-width:0;background:{BAR_COLORS[i % 3]}"></div>'
+                   for i, s in enumerate(segments))
+    return (f'<div style="display:flex;gap:2px;height:16px;border-radius:8px;overflow:hidden;'
+            f'margin-top:12px">{segs}</div>'
+            f'<div style="font-size:13px;margin-top:8px;color:var(--mut)">{_legend(segments, BAR_COLORS, lang)}</div>')
+
+
+def _dots_html(groups, lang):
+    """Un cuadro por vacío, agrupado por severidad."""
+    dots = "".join(f'<div style="width:22px;height:22px;border-radius:5px;{DOT_STYLES[i % 4]}"></div>'
+                   for i, g in enumerate(groups) for _ in range(g["n"]))
+    colors = ("#FF5C7A", "#FFC53D", "#8FA3B8", "#8FA3B8")
+    return (f'<div style="display:flex;gap:6px;justify-content:center;margin-top:12px">{dots}</div>'
+            f'<div style="font-size:13px;margin-top:8px;color:var(--mut)">{_legend(groups, colors, lang)}</div>')
+
+
+def _layer_extra(layer, lang):
+    if layer.get("bar"):
+        return _bar_html(layer["bar"], lang)
+    if layer.get("dots"):
+        return _dots_html(layer["dots"], lang)
+    return ""
+
+
+def _build_layers_case(copy_doc, poster, lang):
+    """Variante jerarquía de capas (bloque `poster_layers`): una capa por etapa del argumento."""
+    layers = [{"tag": f"{LABELS[lang]['layer']} {i + 1}", "name": layer["name"][lang],
+               "desc": layer["desc"][lang], "color": LAYER_COLORS[i % len(LAYER_COLORS)],
+               "future": layer.get("future", False), "extra": _layer_extra(layer, lang)}
+              for i, layer in enumerate(poster["layers"])]
+    metrics = [{"value": m["value"], "label": m["label"][lang],
+                "color": METRIC_COLORS[i % len(METRIC_COLORS)]}
+               for i, m in enumerate(poster.get("metrics", []))]
+    content = {
+        **copy.deepcopy(AUTHOR),
+        "kicker": PILLAR_NAMES.get(copy_doc["pillar"], copy_doc["pillar"]),
+        "title": poster["title"][lang], "subtitle": poster["subtitle"][lang],
+        "titles": {"funnel": LABELS[lang]["layers"], "metrics_row": LABELS[lang]["metrics"]},
+        "layers": layers, "layers_fill": True, "metrics_row": metrics,
+        "annotation": poster["footnote"][lang], "annotation_last": True,
+        "refs": [short_ref(r) for r in copy_doc["references"]],
+        "cta": LABELS[lang]["cta"],
+    }
+    signals = {
+        "structure_type": "hierarchy", "n_items": len(layers), "has_before_after": False,
+        "has_metrics": False, "has_roles_evolution": False, "has_dates": False,
+        "has_hub_center": False, "n_satellite_categories": 0, "has_recap_chain": False,
+        "has_named_alternatives": False, "has_cycle": False,
+    }
+    return {"signals": signals, "content": content}
+
+
+def build_case(copy_doc, lang, key="poster"):
     """Caso {signals, content} para el motor. No muta `copy_doc`."""
     if lang not in LANGS:
         raise ValueError(f"idioma no soportado: {lang!r} (usa {LANGS})")
-    poster = copy_doc["poster"]
+    poster = copy_doc[key]
+    if "layers" in poster:
+        return _build_layers_case(copy_doc, poster, lang)
     steps = poster["steps"]
     steps_cards = []
     for i, step in enumerate(steps):
@@ -98,21 +167,23 @@ def build_case(copy_doc, lang):
 
 
 def _cited(poster):
-    for i, step in enumerate(poster["steps"]):
+    for i, step in enumerate(poster.get("steps", [])):
         yield f"paso {i + 1}", step.get("claim_ids", [])
+    for i, layer in enumerate(poster.get("layers", [])):
+        yield f"capa {i + 1}", layer.get("claim_ids", [])
     for metric in poster.get("metrics", []):
         yield f"cifra {metric['value']}", metric.get("claim_ids", [])
     yield "nota al pie", poster["footnote"].get("claim_ids", [])
 
 
-def validate(copy_doc):
+def validate(copy_doc, key="poster"):
     """Problemas que impiden renderizar (lista vacía = OK)."""
     problems = []
     if copy_doc.get("status") != APPROVED_STATUS:
         problems.append(f"el copy no está aprobado (status={copy_doc.get('status')!r}, "
                         f"se requiere {APPROVED_STATUS!r})")
     claims = {c["id"]: c for c in copy_doc.get("claims", [])}
-    poster = copy_doc["poster"]
+    poster = copy_doc[key]
     for where, ids in _cited(poster):
         for cid in ids:
             if cid not in claims:
@@ -125,9 +196,13 @@ def validate(copy_doc):
         for key in ("title", "subtitle", "footnote"):
             if not _text(poster.get(key, {}), lang):
                 problems.append(f"falta poster.{key}.{lang}")
-        for i, step in enumerate(poster["steps"]):
+        for i, step in enumerate(poster.get("steps", [])):
             if not step.get(lang):
                 problems.append(f"falta poster.steps[{i}].{lang}")
+        for i, layer in enumerate(poster.get("layers", [])):
+            for field in ("name", "desc"):
+                if not layer.get(field, {}).get(lang):
+                    problems.append(f"falta {key}.layers[{i}].{field}.{lang}")
     return problems
 
 
@@ -171,6 +246,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("post_id")
     ap.add_argument("--layout", default="auto")
+    ap.add_argument("--poster-key", default="poster",
+                    help="bloque de copy.json a renderizar (poster | poster_layers); "
+                         "la salida va a docs/posts/<id>/<poster-key>/")
     ap.add_argument("--theme", default="dark", choices=("dark", "balanced"))
     ap.add_argument("--log", action="store_true", help="registrar la decisión en registry.json")
     args = ap.parse_args(argv)
@@ -180,15 +258,15 @@ def main(argv=None):
     post_dir = os.path.join(ROOT, "docs", "posts", args.post_id)
     with open(os.path.join(post_dir, "copy.json"), encoding="utf-8") as f:
         copy_doc = json.load(f)
-    problems = validate(copy_doc)
+    problems = validate(copy_doc, args.poster_key)
     if problems:
         print("No se puede renderizar:\n- " + "\n- ".join(problems))
         return 2
 
-    out_dir = os.path.join(post_dir, "poster")
+    out_dir = os.path.join(post_dir, args.poster_key)
     os.makedirs(out_dir, exist_ok=True)
     for lang in LANGS:
-        case = build_case(copy_doc, lang)
+        case = build_case(copy_doc, lang, args.poster_key)
         if lang == LANGS[0]:
             print(matcher.explain(propose_layout(case)))
         html_str = render_html(case, args.theme, args.layout)
@@ -198,7 +276,7 @@ def main(argv=None):
         render_png(html_str, base + ".png")
         print(f"-> {base}.png")
     if args.log:
-        result = propose_layout(build_case(copy_doc, LANGS[0]))
+        result = propose_layout(build_case(copy_doc, LANGS[0], args.poster_key))
         registry.log_decision(args.post_id, result, None, human_confirmed=False,
                               gaps=[f"{args.post_id}:sin_arquetipo_de_catalogo"])
         print("decisión registrada en registry.json")

@@ -99,7 +99,8 @@ def compose_custom(signals, content, recurring_gaps=None):
                       "no N opciones paralelas)")
     elif signals.get("structure_type") == "hierarchy":
         t = _title(content, "funnel"); n, c = num.next(t)
-        parts.append(m.funnel(content.get("layers", []), grow=3, title=t, number=n, accent=c))
+        parts.append(m.funnel(content.get("layers", []), grow=3, title=t, number=n, accent=c,
+                              fill=content.get("layers_fill", False)))
     elif signals.get("structure_type") == "timeline":
         t = _title(content, "timeline"); n, c = num.next(t)
         parts.append(m.timeline(content.get("stages", []), grow=3, title=t, number=n, accent=c))

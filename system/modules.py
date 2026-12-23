@@ -82,20 +82,25 @@ def hub_network(center, satellites, grow=1, title=None, number=None, accent="#2E
 </div>"""
 
 
-def funnel(layers, grow=1, title=None, number=None, accent="#2EE6F0"):
+def funnel(layers, grow=1, title=None, number=None, accent="#2EE6F0", fill=False):
+    """fill=True: cada capa crece para ocupar el alto disponible, con tipografía mayor,
+    y admite `extra` (HTML de datos, p. ej. una barra a escala) bajo la descripción."""
     widths = [96, 82, 68, 54, 42]
     rows = ""
+    name_px, desc_px, pad = (24, 15, "20px 22px") if fill else (17, 12.5, "11px 18px")
+    stretch = "flex:1;display:flex;flex-direction:column;justify-content:center;" if fill else ""
     for i, L in enumerate(layers):
         w = widths[min(i, len(widths) - 1)]
         c = L.get("color", "#2EE6F0")
         dashed = "border-style:dashed;" if L.get("future") else ""
         rows += f"""
-<div style="align-self:center;width:{w}%;border:2px solid {c};{dashed}
-  border-radius:14px;padding:11px 18px;text-align:center;position:relative;background:{_tint(c)}">
+<div style="align-self:center;width:{w}%;{stretch}border:2px solid {c};{dashed}
+  border-radius:14px;padding:{pad};text-align:center;position:relative;background:{_tint(c)}">
   <div class="tag" style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);
     background:{c};color:#09243B">{L.get('tag','')}</div>
-  <div style="font-weight:800;font-size:17px;color:{c}">{L['name']}</div>
-  <div style="font-size:12.5px;color:var(--mut);margin-top:3px">{L['desc']}</div>
+  <div style="font-weight:800;font-size:{name_px}px;color:{c}">{L['name']}</div>
+  <div style="font-size:{desc_px}px;color:var(--mut);margin-top:3px">{L['desc']}</div>
+  {L.get('extra', '')}
 </div>"""
     head = section_title(title, accent, number) if title else ""
     return f'<div style="flex:{grow};display:flex;flex-direction:column;justify-content:center;gap:12px">{head}{rows}</div>'

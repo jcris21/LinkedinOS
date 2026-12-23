@@ -83,7 +83,7 @@ flowchart TD
 | A1 | `ai-positioning-foundation` *(reutiliza `positioning-content-engine-builder`)* **— ✅ primera instancia en `first_principles.md`, pendiente de validación de Cris** | Skill | Planning | Perfil de Cris, ICP (Mid/Ent leaders), `lab.aileverest.online` | Statement de posicionamiento + 4 pilares + mapa semanal de un piloto de 1 mes (ver `first_principles.md`) | — |
 | A2 | `linkedin-brand-kit` *(nueva; apoya en `design:design-system` + `brand-voice:generate-guidelines`)* | Skill | — | Pilares de A1, assets existentes | Paleta, tipografía, plantilla de animación, tono de voz LinkedIn | Figma/Canva (opcional) |
 | B1 | `linkedin-trend-scout` **(nueva)** | Subagente | Tool Use + Research | Pilares, fecha | 3–5 ideas priorizadas con ángulo | WebSearch, share-of-model (opcional) |
-| B2 | `linkedin-hook-copywriter` **(nueva)** | Skill | — | Idea priorizada | 3 variantes de copy/hook on-brand | `brand-voice-enforcement` |
+| B2 | `linkedin-hook-copywriter` **(nueva)** | Skill | — | Idea priorizada | 1 post final on-brand + elementos del póster (ES+EN) | `brand-voice-enforcement` |
 | B3 | `linkedin-animated-post-builder` **(construida — motor propio, no Canva/RunComfy)** | Skill | Tool Use + Reflection | Copy ganador | Par ES+EN: póster diagrama (HTML→PNG) + MP4 en loop, encuadre fijo + pulsos/glow animados, por idioma | HTML/CSS/SVG + Playwright + ffmpeg (ver `system/`) |
 | B4 | `linkedin-post-qa-brand-check` **(nueva)** | Skill | Reflection | Copy + visual | Aprobado / devuelto con feedback | Brand kit (A2) |
 | B5 | `linkedin-calendar-scheduler` | Workflow (n8n) + Skill ligera | Planning | Post aprobado | Slot en calendario editorial | Airtable, n8n |
@@ -105,8 +105,8 @@ flowchart TD
   Todavía no implementado (solo el plan/arquitectura).
 
 ### `linkedin-hook-copywriter`
-- **description:** "Convierte una idea priorizada en 3 variantes de hook/copy para thought-leadership B2B (ej. contraintuitivo, dato + insight, historia corta), aplicando brand-voice-enforcement."
-- **Formato de salida:** 3 variantes numeradas + recomendación de cuál testear primero y por qué.
+- **description:** "Convierte una idea priorizada en UN post final de thought-leadership B2B (sin variantes: elige hook y estructura por criterios fijos), más título/subtítulo/pasos del póster para B3, en ES+EN, aplicando brand-voice-enforcement."
+- **Formato de salida:** post de feed + elementos del póster + notas de control. Spec completa en `linkedin-hook-copywriter-SKILL.md`.
 
 ### `linkedin-animated-post-builder` — ✅ construida, ver spec completa en `linkedin-animated-post-builder-SKILL.md`
 - **Qué es en producción:** no usa Canva ni RunComfy — es un motor propio (HTML/CSS/SVG → Playwright → ffmpeg) con matching determinístico copy↔arquetipo, composición de módulos reusables, y animación real (pulsos viajando por rutas SVG vía `offset-path`, controlables con la Web Animations API para captura frame-exacta).

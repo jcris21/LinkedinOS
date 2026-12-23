@@ -201,6 +201,42 @@
       "evidence": "Five critical or moderate gaps were resolved by documented human decision; three remained residual; and two were removed from the parity scope",
       "section": "5 Exploratory Case Study: ATM COBOL to Go",
       "kind": "resultado_medido"
+    },
+    {
+      "id": "c10",
+      "text": "El proceso registró 10 vacíos de proyecto: 3 críticos, 3 moderados, 2 cosméticos y 2 fuera de alcance.",
+      "paper_id": "2605.18684v1",
+      "digest_ref": "2605.18684v1:numbers[2]",
+      "evidence": "the process registered 10 project gaps: 3 critical, 3 moderate, 2 cosmetic, and 2 out of scope",
+      "section": "5 Exploratory Case Study: ATM COBOL to Go",
+      "kind": "resultado_medido"
+    },
+    {
+      "id": "c11",
+      "text": "De un sistema sin pruebas se llegó a artefactos de especificación y 53 escenarios de paridad en Gherkin.",
+      "paper_id": "2605.18684v1",
+      "digest_ref": "2605.18684v1:f7",
+      "evidence": "a system without tests to a set of specification artifacts and 53 Gherkin parity scenarios",
+      "section": "5 Exploratory Case Study: ATM COBOL to Go",
+      "kind": "resultado_medido"
+    },
+    {
+      "id": "c12",
+      "text": "El coordinador del Blueprint vigila durante la ejecución el tiempo, la calidad y el costo operativo.",
+      "paper_id": "2504.08148v1",
+      "digest_ref": "2504.08148v1:f4",
+      "evidence": "tracking factors such as execution time, result quality (e.g. accuracy), and operational costs",
+      "section": "V Blueprint Components: Details",
+      "kind": "propuesta"
+    },
+    {
+      "id": "c13",
+      "text": "La paridad final y el corte no se completaron en esta versión del estudio.",
+      "paper_id": "2605.18684v1",
+      "digest_ref": "2605.18684v1:limits[3]",
+      "evidence": "Final parity and cutover were not completed in this version of the study",
+      "section": "8 Conclusion",
+      "kind": "limite"
     }
   ],
   "references": [
@@ -248,5 +284,146 @@
       "item": "título del póster",
       "value": "Lo que solo sabe Juan"
     }
-  ]
+  ],
+  "poster_layers": {
+    "title": {
+      "es": "Antes de orquestar agentes, documenta lo que nadie escribió",
+      "en": "Before orchestrating agents, document what nobody wrote down"
+    },
+    "subtitle": {
+      "es": "Extraer → Decidir → Orquestar: la IA marca lo que ignora, una persona decide",
+      "en": "Extract → Decide → Orchestrate: the AI flags what it doesn't know, a person decides"
+    },
+    "layers": [
+      {
+        "name": {
+          "es": "Extraer",
+          "en": "Extract"
+        },
+        "desc": {
+          "es": "Del código a afirmaciones clasificadas por el propio sistema",
+          "en": "From code to claims classified by the system itself"
+        },
+        "claim_ids": [
+          "c1",
+          "c3"
+        ],
+        "bar": [
+          {
+            "n": 490,
+            "label": {
+              "es": "confirmadas",
+              "en": "confirmed"
+            }
+          },
+          {
+            "n": 24,
+            "label": {
+              "es": "inferidas",
+              "en": "inferred"
+            }
+          },
+          {
+            "n": 3,
+            "label": {
+              "es": "vacíos",
+              "en": "gaps"
+            }
+          }
+        ]
+      },
+      {
+        "name": {
+          "es": "Decidir",
+          "en": "Decide"
+        },
+        "desc": {
+          "es": "Cinco los resolvió una persona, con decisión documentada",
+          "en": "Five were resolved by a person, decision documented"
+        },
+        "claim_ids": [
+          "c10",
+          "c9"
+        ],
+        "dots": [
+          {
+            "n": 3,
+            "label": {
+              "es": "críticos",
+              "en": "critical"
+            }
+          },
+          {
+            "n": 3,
+            "label": {
+              "es": "moderados",
+              "en": "moderate"
+            }
+          },
+          {
+            "n": 2,
+            "label": {
+              "es": "cosméticos",
+              "en": "cosmetic"
+            }
+          },
+          {
+            "n": 2,
+            "label": {
+              "es": "fuera de alcance",
+              "en": "out of scope"
+            }
+          }
+        ]
+      },
+      {
+        "name": {
+          "es": "Orquestar",
+          "en": "Orchestrate"
+        },
+        "desc": {
+          "es": "Después: registrar agentes y datos, planificar, vigilar costo y calidad",
+          "en": "Then: register agents and data, plan, track cost and quality"
+        },
+        "claim_ids": [
+          "c7",
+          "c12",
+          "c8"
+        ],
+        "future": true
+      }
+    ],
+    "metrics": [
+      {
+        "value": "10",
+        "label": {
+          "es": "vacíos registrados",
+          "en": "gaps logged"
+        },
+        "claim_ids": [
+          "c10"
+        ]
+      },
+      {
+        "value": "53",
+        "label": {
+          "es": "escenarios de paridad (Gherkin)",
+          "en": "parity scenarios (Gherkin)"
+        },
+        "claim_ids": [
+          "c11"
+        ]
+      }
+    ],
+    "footnote": {
+      "es": "Caso educativo (cajero COBOL a Go), parcial, sin auditoría externa. Blueprint: diseño sin métricas.",
+      "en": "Educational case (COBOL ATM to Go), partial, no external audit. Blueprint: design with no metrics.",
+      "claim_ids": [
+        "c4",
+        "c5",
+        "c13",
+        "c8"
+      ]
+    }
+  }
 }

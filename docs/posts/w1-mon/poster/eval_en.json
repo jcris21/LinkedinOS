@@ -1,0 +1,177 @@
+{
+  "post_id": "w1-mon",
+  "lang": "en",
+  "verdict": "reprobado",
+  "dimensions": {
+    "legibilidad": {
+      "status": "fail",
+      "findings": 19
+    },
+    "simpleza": {
+      "status": "warn",
+      "findings": 1
+    },
+    "fidelidad_fuente": {
+      "status": "pass",
+      "findings": 0
+    },
+    "claridad_visual": {
+      "status": "revision_humana",
+      "detail": "sin juez de visión: la revisa una persona sobre el PNG"
+    },
+    "originalidad": {
+      "status": "pendiente_memoria",
+      "detail": "requiere el registro de pósters publicados"
+    },
+    "fidelidad_semantica": {
+      "status": "pendiente_juez",
+      "detail": "paráfrasis que cambian el sentido: pendiente de un juez de texto"
+    }
+  },
+  "stats": {
+    "elements": 30,
+    "words": 103
+  },
+  "findings": [
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.0px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "div: 'claims confirmed'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.0px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "div: 'inferred'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.0px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "div: 'gaps: a person decides'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.5px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "div: 'Educational case (COBOL ATM to Go). The '",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "10.5px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "div: 'Kandogan et al. (2025). arXiv:2504.08148'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.0px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "div: 'AI PRODUCT / SYSTEMS'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "contraste",
+      "severity": "warn",
+      "detail": "ratio 4.31 < 4.5",
+      "element": "div: 'GROUNDING REAL'",
+      "fix": "subir el contraste"
+    },
+    {
+      "check": "contraste",
+      "severity": "warn",
+      "detail": "ratio 3.58 < 4.5",
+      "element": "span: '1'",
+      "fix": "subir el contraste"
+    },
+    {
+      "check": "contraste",
+      "severity": "fail",
+      "detail": "ratio 1.75 < 3.0",
+      "element": "div: '✅'",
+      "fix": "aclarar el texto u oscurecer el fondo"
+    },
+    {
+      "check": "contraste",
+      "severity": "fail",
+      "detail": "ratio 2.37 < 3.0",
+      "element": "div: '🧑'",
+      "fix": "aclarar el texto u oscurecer el fondo"
+    },
+    {
+      "check": "contraste",
+      "severity": "fail",
+      "detail": "ratio 1.53 < 3.0",
+      "element": "span: '2'",
+      "fix": "aclarar el texto u oscurecer el fondo"
+    },
+    {
+      "check": "recorte",
+      "severity": "fail",
+      "detail": "texto cortado por su contenedor",
+      "element": "div: 'What only Juan knows'",
+      "fix": "acortar el texto o ampliar el contenedor"
+    },
+    {
+      "check": "recorte",
+      "severity": "fail",
+      "detail": "texto cortado por su contenedor",
+      "element": "div: 'Confirmed'",
+      "fix": "acortar el texto o ampliar el contenedor"
+    },
+    {
+      "check": "recorte",
+      "severity": "fail",
+      "detail": "texto cortado por su contenedor",
+      "element": "div: 'Inferred'",
+      "fix": "acortar el texto o ampliar el contenedor"
+    },
+    {
+      "check": "recorte",
+      "severity": "fail",
+      "detail": "texto cortado por su contenedor",
+      "element": "div: 'Gap'",
+      "fix": "acortar el texto o ampliar el contenedor"
+    },
+    {
+      "check": "recorte",
+      "severity": "fail",
+      "detail": "texto cortado por su contenedor",
+      "element": "div: 'Human decision'",
+      "fix": "acortar el texto o ampliar el contenedor"
+    },
+    {
+      "check": "recorte",
+      "severity": "fail",
+      "detail": "texto cortado por su contenedor",
+      "element": "div: '490'",
+      "fix": "acortar el texto o ampliar el contenedor"
+    },
+    {
+      "check": "recorte",
+      "severity": "fail",
+      "detail": "texto cortado por su contenedor",
+      "element": "div: '24'",
+      "fix": "acortar el texto o ampliar el contenedor"
+    },
+    {
+      "check": "recorte",
+      "severity": "fail",
+      "detail": "texto cortado por su contenedor",
+      "element": "div: '3'",
+      "fix": "acortar el texto o ampliar el contenedor"
+    },
+    {
+      "check": "simpleza",
+      "severity": "warn",
+      "detail": "103 palabras > 90",
+      "element": "póster",
+      "fix": "recortar texto secundario"
+    }
+  ]
+}
