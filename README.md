@@ -43,10 +43,11 @@ pedir aprobación de pilar) — revisar la spec corta en el blueprint antes de d
   de correr con red real).
 - [`docs/reference-poster-rakeshgohel-patterns.md`](docs/reference-poster-rakeshgohel-patterns.md) —
   ingeniería inversa de dos pósters de referencia (@rakeshgohel01) para B3: atributos
-  visuales extraídos, qué ya cubre el sistema de pósters actual (`system/graph.py`,
-  `palette.py`, `modules.py`, `composer.py`) y los gaps concretos para replicar su
-  lenguaje (flujo vertical con gates, swimlanes rotadas, donuts de proporción,
-  mini-diagramas de comparación, barras de confianza, doble flujo con puente).
+  visuales extraídos y los gaps concretos frente al sistema de pósters actual (flujo
+  vertical con gates, swimlanes rotadas, donuts de proporción, mini-diagramas de
+  comparación, barras de confianza, doble flujo con puente). El tratamiento de esos
+  gaps **no** es una librería de componentes nueva — es criterio explícito, ver
+  `linkedin-animated-post-builder-SKILL.md` §1.4.
 
 ## `system/` — motor de render (código real, no las imágenes/videos generados)
 

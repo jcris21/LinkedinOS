@@ -200,42 +200,40 @@ Ordenados por qué tanto cambia el resultado visual si se cierran, no por dificu
 
 ---
 
-## 5. Recomendación — cómo cerrarlos sin romper lo que hay
+## 5. Cómo se tratan estos gaps — criterio, no una librería nueva
 
-Construir en este orden si Cris quiere adoptar estos lenguajes para posts cuyo contenido
-encaje con cada uno (no todo post los necesita — ver sección 6):
+**Revisión (2026-12-23):** la primera versión de esta sección proponía construir 10
+funciones Python nuevas (una por gap) en un orden fijo. Cris corrigió el enfoque: no
+todo tiene que estar predefinido/hardcodeado — el sistema necesita flexibilidad y
+criterio para decidir, no un catálogo que crece una función a la vez por cada póster de
+referencia nuevo que aparezca. Esa corrección quedó escrita como criterio explícito en
+`docs/linkedin-animated-post-builder-SKILL.md` §1.4 ("Criterio de diseño visual flexible
+— no una librería cerrada de componentes"): ahí vive ahora la guía real para decidir
+cuándo una pieza visual nueva se justifica, con preguntas de tensión en vez de reglas
+"para esto usa X", un puñado de **snippets de CSS/SVG ilustrativos** (no funciones de
+catálogo) para lo genuinamente mecánico, y un paso explícito de plan-en-texto + gate
+humano antes de escribir código.
 
-**Primitivos chicos y reusables en cualquier post (hacer primero, bajo costo/alto reuso):**
-1. `palette.prob_bar(value, label)` — barra de confianza lineal (gap 12). El más
-   reusable de todos: sirve para scores, confidence, probabilidades en cualquier post,
-   no solo para replicar estos dos referentes.
-2. `palette.zone_label()` + `palette.icon_chip_row()` (gaps 3, 4) — sin dependencias
-   cruzadas con lo existente.
-3. `palette.code_snippet(text)` (gap 14) — bloque monoespaciado embebido.
-4. Ajuste de parámetro en `compare2()`: bullet opcional `✓`/`—` y `tint_strength`
-   configurable (gap 17) — no es un módulo nuevo, es un retoque.
+Esta tabla mapea cada gap de la sección 4 a cómo §1.4 lo resuelve, para no perder el
+trabajo de diagnóstico ya hecho:
 
-**Piezas de tamaño medio, atadas a un solo módulo existente:**
-5. `palette.donut_stat()` + variante `from/to` en `metrics_row()` (gaps 6, 7).
-6. `palette.mini_flow_pair()` reusando `gnode` a escala reducida (`transform:scale()`)
-   antes de escribir algo desde cero (gap 5).
-7. Versión posicionable de `annotation()` → `palette.pinned_note(text, icon, anchor)`
-   (gap 15).
+| Gaps (sección 4) | Tratamiento en §1.4 del skill |
+|---|---|
+| 1, 2, 11 — flujo vertical, gates encadenados, fan-out N-ario | Pregunta de tensión (b): "¿es una decisión real del contenido, o se está inflando un paso simple?" — se maqueta ad hoc con nodo+conector+gate existentes, no con una función `vertical_flow()` nueva |
+| 3, 4 — swimlane rotada, fila de chips | Snippet ilustrativo (`writing-mode:vertical-rl`) — se escribe inline cuando el post lo pida, no como primitivo de catálogo |
+| 5, 13 — mini-diagrama de comparación, doble estructura + puente | Pregunta de tensión (b), tercera viñeta — y marcado explícitamente como la lectura **menos** probable por default (ver ejemplo del caso ambiguo en §1.4); solo se construye si el insight de verdad compara dos arquitecturas completas |
+| 6, 7, 12 — donut, antes→después, barra de confianza | Pregunta de tensión (b), primera viñeta ("comparar varios valores" vs. "destacar uno") — decide forma lineal vs. radial por caso, con el snippet de `stroke-dasharray` como idioma, no función |
+| 8 — trail de puntos estático | Sigue siendo un ajuste chico y de bajo riesgo en `arc_path()`/`ring_flow()` si un post concreto lo necesita — no amerita criterio nuevo, es edición directa |
+| 9 — footer más denso que los referentes | No se toca sin un caso real que lo pida — ver principio (e) de §1.4, "menos piezas es mejor que más" |
+| 10 — nada conectado al matcher/composer | Resuelto por diseño: §1.4-c trata una pieza sin resolver exactamente como un arquetipo sin score suficiente (mismo gate humano de 1.5-b, mismo registro de gaps) — no necesita su propio archetype nuevo para existir |
+| 14, 15, 16, 17 — snippet de código, callout anclado, card con mini-viz variable, checklist tintado | Cada uno es un snippet/ajuste puntual bajo §1.4-d, a usar la primera vez que un post real los necesite — no antes |
 
-**Piezas estructurales (requieren tocar `graph.py` y el matcher/composer):**
-8. `graph.vertical_flow()` — hermana de `ring_flow()`, geometría de columna, acepta
-   **lista** de gates (gaps 1, 2) y fan-out N-ario en vez de solo binario (gap 11).
-9. `graph.dual_flow(left_flow, right_flow, bridge_label)` — el patrón más grande de
-   construir (gap 13); candidato a ser su **propio archetype** (p. ej.
-   `G_comparacion_de_sistemas`) en vez de una variante de `vertical_flow`, porque compara
-   dos estructuras centrales completas, no una estructura con un panel de apoyo.
-10. Recién con 8 y/o 9 construidos: registrar el/los archetype(s) nuevos en
-    `archetypes.py` + señales en `matcher.py` (`structure_type: "vertical_flow"` /
-    `"dual_flow"`, `n_gates`, `has_zone_labels`) + rama en `composer.assemble_known()` —
-    ahí dejan de ser scripts sueltos como `build_ring.py` y pasan al sistema auditable.
-
-Nada de esto rompe lo ya construido: son adiciones a `graph.py`/`palette.py`/`modules.py`,
-no reescrituras.
+No hay "orden de construcción" porque no hay nada que construir por adelantado: la
+próxima vez que un post use alguno de estos patrones, el agente razona con §1.4, propone
+el plan, Cris lo aprueba, y recién ahí se escribe el HTML/CSS/SVG concreto para ESE post
+(reusando un snippet de arriba si aplica). Si el mismo patrón se repite varias veces sin
+cambios, ahí sí se vuelve candidato a promoverse a pieza de catálogo — igual que el
+arquetipo H en §1.3.
 
 ---
 
@@ -250,8 +248,9 @@ no reescrituras.
 - El marco único que envuelve título+diagrama+footer en una sola caja (patrón de A) — es
   una decisión de layout del referente, no un patrón reusable per se; el sistema actual
   separa header/cuerpo/footer a propósito para recombinar módulos libremente.
-- Construir `dual_flow()` (gap 13 / recomendación 9) **antes** de tener un segundo caso
-  real de contenido tipo "comparar dos sistemas/arquitecturas completas" en el roadmap de
-  `first_principles.md` — es la pieza más cara de las dos referencias y, si no hay un
-  segundo post que la necesite pronto, construirla ahora es especular sobre reuso futuro
-  en vez de resolver un gap con demanda confirmada.
+- Convertir la doble estructura con puente (gap 13) en una función de catálogo **antes**
+  de tener un segundo caso real de contenido tipo "comparar dos sistemas/arquitecturas
+  completas" en el roadmap de `first_principles.md` — es la pieza más cara de las dos
+  referencias; sin un segundo post que la necesite pronto, generalizarla ahora es
+  especular sobre reuso futuro en vez de resolver un gap con demanda confirmada (ver
+  principio (e) de §1.4 del skill, "menos piezas es mejor que más").

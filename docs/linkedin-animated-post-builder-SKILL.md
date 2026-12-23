@@ -78,6 +78,91 @@ Esa forma de la información es la que determina el arquetipo — no al revés.
 
 > C y D siguen siendo extrapolación sin caso real todavía. A, B, E y H ya están validados con contenido real de los dos papers de prueba. H nació de una composición manual (no estaba en el diseño original) y se promovió a arquetipo de catálogo tras su segunda aprobación — así es como se espera que crezca la librería en producción: por uso real, no por diseño anticipado.
 
+### 1.4 Criterio de diseño visual flexible (no una librería cerrada de componentes)
+
+`docs/reference-poster-rakeshgohel-patterns.md` analiza dos pósters más y encuentra piezas
+nuevas (flujo vertical con gates encadenados, abanico de N ramas, barra de confianza
+lineal, doble estructura con puente, snippet de código embebido, callout anclado, card con
+mini-visualización variable). La tentación es convertir cada una en una función Python
+nueva de catálogo (`donut_stat()`, `dual_flow()`, etc.) — eso repetiría, a mayor escala, el
+mismo error que el arquetipo H ya resolvió una vez: codificar de antemano algo sin uso real
+confirmado, en vez de dejar que la pieza nazca de una composición real y se promueva recién
+si se repite (ver el cierre de 1.3). Esta sección da el criterio para esa segunda mitad del
+trabajo — la que hoy vive sin reglas explícitas, apoyada solo en comentarios de código,
+dentro de `composer.compose_custom()` (ver 1.5-c): cómo decidir una pieza visual nueva
+cuando el contenido no entra en ningún módulo existente, sin que "decidir" se convierta en
+otra lista cerrada de IF/THEN.
+
+**a) El punto de partida sigue siendo 1.2, no el inventario.** La forma de la información
+decide qué se necesita comunicar; recién después se mira qué piezas ya existen que sirvan
+tal cual, cuáles sirven con un ajuste chico, y cuáles de verdad faltan.
+
+**b) Para lo que falta, las preguntas son de tensión, no de catálogo.** En vez de "para una
+proporción usa donut, para una lista usa barra", el agente pesa:
+- ¿El lector necesita comparar varios valores entre sí (→ favorece una forma lineal,
+  más fácil de leer en fila) o quedarse con UN número destacado como hallazgo propio
+  (→ favorece una forma radial, que atrae el ojo a un solo punto)?
+- ¿Esta bifurcación es una decisión real del contenido, o es un paso simple que se está
+  inflando en dos porque "se ve más completo"? Encadenar gates o abrir un abanico de N
+  solo si el insight de verdad trae esa cantidad de salidas — no por default.
+- ¿Son dos sistemas/arquitecturas completos que comparten un mismo input y el punto del
+  post ES compararlos de punta a punta (→ doble estructura con puente, la pieza más cara
+  de construir — ver el aviso explícito de "no construir todavía" en la sección 6 del doc
+  de referencia), o es en realidad una sola secuencia con una rama (→ un solo flujo con un
+  gate, que ya existe)? Ante la duda, empezar por la lectura más simple y solo subir a
+  doble estructura si la más simple de verdad pierde el argumento del post.
+- ¿La advertencia es puntual a UN paso (→ callout anclado a ese nodo) o son 3+
+  advertencias relacionadas (→ ya existe `side_panel()`, no hace falta nada nuevo)?
+
+**c) Si ninguna pregunta de (b) resuelve el caso, es el mismo "no calificado" de 1.5-b** —
+no se inventa una pieza a ciegas: se marca como gap en el registro (igual que un arquetipo
+sin score suficiente) y se decide con Cris antes de construir nada.
+
+**d) Snippets, no funciones — y la lista de abajo es ilustrativa, no cerrada.** Para los
+efectos genuinamente mecánicos (los que son matemática/CSS, no criterio), vale adaptar un
+idioma de código en vez de envolverlo en una función de catálogo que nadie más va a llamar
+igual dos veces. Tres ejemplos de los pósters nuevos — el agente puede escribir uno
+distinto cuando el caso lo pida, esto no es el repertorio completo:
+
+```css
+/* pulso viajero sobre cualquier ruta SVG — ya en graph.py::ring_flow() */
+.pulse { offset-path: path("M ..."); animation: travel 3s linear infinite; }
+
+/* arco de donut proporcional a un valor 0-100, sin librería de charts */
+stroke-dasharray: calc(var(--pct) * 1% * 2 * 3.14159 * var(--r)) 999;
+
+/* etiqueta lateral rotada tipo swimlane */
+writing-mode: vertical-rl; transform: rotate(180deg);
+```
+
+**e) Menos piezas visuales es mejor que más**, incluso cuando el contenido "daría para"
+agregar una más — el sesgo natural con un repertorio de piezas disponibles es usarlas
+todas. Un post con una sola idea lineal se lee peor con swimlanes + donut + callout
+anclado que con solo el flujo y el footer. La pregunta antes de agregar cualquier pieza de
+(b) es si el post pierde el argumento sin ella, no si "quedaría bien".
+
+**f) Plan en texto antes que código.** Antes de escribir una sola línea de HTML/SVG, el
+agente redacta el plan de diseño en prosa (estructura central + qué piezas de (b) agrega y
+por qué, con la respuesta a la pregunta de (e)) y se detiene en el mismo gate humano que ya
+rige el resto del pipeline (los umbrales de 1.5-b) — Cris aprueba o ajusta el plan. Recién
+con el plan aprobado se escribe el HTML/CSS/SVG (reusando snippets de (d) donde aplique) y
+se pasa al pipeline de render (sección 5).
+
+**Ejemplo de razonamiento — "JEV vs LLM":** la forma de la información es "dos sistemas
+completos, mismo input, resultados distintos" (pregunta 3 de (b)) → ahí sí se justifica la
+doble estructura con puente, porque el argumento del post literalmente ES la comparación
+de punta a punta, no un detalle. Cada columna es, adentro, una secuencia simple que ya sabe
+maquetarse con nodo+conector+gate existentes — el puente central es la única pieza
+genuinamente nueva, y se escribe una vez, para ese post, no como función reusable de
+antemano.
+
+**Ejemplo de caso ambiguo (el que sí prueba criterio):** si el insight fuera "un mismo
+sistema que puede operar en modo estricto o modo flexible según una bandera", la lectura
+rápida sería "dos sistemas → doble estructura" — pero la pregunta 3 de (b) la corrige: no
+comparten el input teniendo arquitecturas DISTINTAS, es **una** arquitectura con **una**
+rama — eso es un solo flujo con un gate (ya existe en `gate_block()`), no una doble
+estructura. Construir el puente ahí sería sobre-diseñar un caso simple.
+
 ### 1.5 Matching determinístico copy↔arquetipo, confirmación humana y composición propia
 
 El riesgo de una librería de arquetipos cerrada es forzar contenido real dentro de un molde que no le queda — o, al revés, no tener nunca un camino para que aparezca un layout genuinamente nuevo cuando ninguno encaja. Este paso resuelve ambos problemas con tres piezas, todas deterministas y auditables (el LLM solo extrae señales; el score y la decisión los calcula código fijo):
