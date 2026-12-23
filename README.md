@@ -37,9 +37,16 @@ pedir aprobación de pilar) — revisar la spec corta en el blueprint antes de d
   descomposición del dominio en 4 pilares, pain points del ICP y mapa semanal de un
   piloto de 1 mes (sin copy/calendario todavía — eso es trabajo de B1→B5).
 - [`docs/linkedin-trend-scout-arxiv-architecture.md`](docs/linkedin-trend-scout-arxiv-architecture.md) —
-  diseño de arquitectura (no implementado aún) para que B1 traiga señales de
-  novedad desde arXiv, filtradas por criterios explícitos, una por semana del
-  piloto.
+  extensión de B1: `system/arxiv_scout.py` trae un pool de papers de arXiv y usa
+  Gemini para puntuar el fit de cada uno contra los 4 pilares de `first_principles.md`,
+  una selección por pilar/semana (implementado y validado contra mocks; pendiente
+  de correr con red real).
+- [`docs/reference-poster-rakeshgohel-patterns.md`](docs/reference-poster-rakeshgohel-patterns.md) —
+  ingeniería inversa de un póster de referencia (@rakeshgohel01) para B3: atributos
+  visuales extraídos, qué ya cubre el sistema de pósters actual (`system/graph.py`,
+  `palette.py`, `modules.py`, `composer.py`) y los gaps concretos para replicar su
+  lenguaje (flujo vertical con gates, swimlanes rotadas, donuts de proporción,
+  mini-diagramas de comparación).
 
 ## `system/` — motor de render (código real, no las imágenes/videos generados)
 
