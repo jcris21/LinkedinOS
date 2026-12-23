@@ -42,11 +42,11 @@ pedir aprobación de pilar) — revisar la spec corta en el blueprint antes de d
   una selección por pilar/semana (implementado y validado contra mocks; pendiente
   de correr con red real).
 - [`docs/reference-poster-rakeshgohel-patterns.md`](docs/reference-poster-rakeshgohel-patterns.md) —
-  ingeniería inversa de un póster de referencia (@rakeshgohel01) para B3: atributos
+  ingeniería inversa de dos pósters de referencia (@rakeshgohel01) para B3: atributos
   visuales extraídos, qué ya cubre el sistema de pósters actual (`system/graph.py`,
   `palette.py`, `modules.py`, `composer.py`) y los gaps concretos para replicar su
   lenguaje (flujo vertical con gates, swimlanes rotadas, donuts de proporción,
-  mini-diagramas de comparación).
+  mini-diagramas de comparación, barras de confianza, doble flujo con puente).
 
 ## `system/` — motor de render (código real, no las imágenes/videos generados)
 
