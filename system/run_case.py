@@ -16,10 +16,14 @@ HUMAN_DECISIONS = {
     "topologias": None,  # no aplica: ningún arquetipo llega a proponerse con score suficiente
     "ciclo_agentico": False,  # A anota ~65 (recomendado con advertencia) pero se pierde
                                # el ciclo y la grilla -> el humano rechaza la propuesta
+    "ciclo_agentico_ring": True,  # 1ra confirmación de G_ciclo_retroalimentado (ya
+                                   # "aprendido" con 1 aprobación previa -- ver archetypes.py)
+                                   # -> debería promoverlo a confiable, igual que H
 }
 
 # tema visual por caso -- "balanced" = cuerpo claro + footer navy ancla
-THEMES = {"ciclo_agentico": "balanced"}
+# "master" = lenguaje índigo/naranja del póster maestro (theme.py::MASTER_CSS)
+THEMES = {"ciclo_agentico": "balanced", "ciclo_agentico_ring": "master"}
 
 
 def render_png(html_str, out_path):
@@ -42,6 +46,7 @@ def run(case_id):
 
     chosen_key = None
     notes = []
+    extra_css = ""
 
     if result["needs_composition"]:
         gaps = registry.recurring_gaps()
@@ -65,7 +70,7 @@ def run(case_id):
                                    gaps=[f"{case_id}:rechazado_por_humano"])
             print("\n🧩 Humano RECHAZÓ la propuesta -> se compone a medida igual.")
         else:
-            parts = composer.assemble_known(chosen_key, content)
+            parts, extra_css = composer.assemble_known(chosen_key, content)
             registry.log_decision(case_id, result, chosen_key, human_confirmed=True)
             print(f"\n✅ Humano confirmó: {chosen_key}")
             if result["best"].get("learned"):
@@ -73,7 +78,7 @@ def run(case_id):
                 print(f"   aprobaciones acumuladas: {rec['approvals']}"
                       + (" -> 🎖️ PROMOVIDO a arquetipo confiable" if promoted else ""))
 
-    html_str = theme.wrap("".join(parts), theme=THEMES.get(case_id, "dark"))
+    html_str = theme.wrap("".join(parts), theme=THEMES.get(case_id, "dark"), extra_css=extra_css)
     os.makedirs(OUT_DIR, exist_ok=True)
     out = os.path.join(OUT_DIR, f"out_{case_id}.html")
     with open(out, "w", encoding="utf-8") as f:

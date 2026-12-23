@@ -8,8 +8,6 @@
   "gemini_model": "gemini-2.5-flash",
   "gemini_batch_size": 25,
   "top_n_per_pillar": 2,
-  "rerank_top_k": 10,
-  "_rerank_note": "2ª pasada: por pilar, Gemini ordena comparativamente los top-K de la 1ª pasada (desempata scores iguales). 0 = desactivada.",
   "threshold": 5,
   "pillars": [
     {

@@ -216,16 +216,17 @@ def render_html(case, theme_name="dark", layout="auto"):
     result = propose_layout(case)
     if layout == "auto":
         layout = "custom" if result["needs_composition"] else result["best"]["archetype"]
+    extra_css = ""
     if layout == "custom":
         parts, _notes = composer.compose_custom(signals, content, registry.recurring_gaps())
     elif layout in ARCHETYPES:
         try:
-            parts = composer.assemble_known(layout, content)
+            parts, extra_css = composer.assemble_known(layout, content)
         except KeyError as exc:
             raise ValueError(f"el contenido no alcanza para {layout}: falta {exc}") from exc
     else:
         raise ValueError(f"layout desconocido: {layout!r}")
-    return theme.wrap("".join(parts), theme=theme_name)
+    return theme.wrap("".join(parts), theme=theme_name, extra_css=extra_css)
 
 
 def render_png(html_str, out_path):
@@ -249,7 +250,7 @@ def main(argv=None):
     ap.add_argument("--poster-key", default="poster",
                     help="bloque de copy.json a renderizar (poster | poster_layers); "
                          "la salida va a docs/posts/<id>/<poster-key>/")
-    ap.add_argument("--theme", default="dark", choices=("dark", "balanced"))
+    ap.add_argument("--theme", default="dark", choices=("dark", "balanced", "master"))
     ap.add_argument("--log", action="store_true", help="registrar la decisión en registry.json")
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):  # consola de Windows (cp1252) no imprime ▸ ni emojis

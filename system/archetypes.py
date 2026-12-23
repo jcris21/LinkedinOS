@@ -55,6 +55,23 @@ ARCHETYPES = {
             ("has_before_after", True, 5, False),
         ],
     },
+    "G_ciclo_retroalimentado": {
+        "label": "Ciclo cerrado con retroalimentación (grafo en anillo + gate)",
+        "learned": True,           # nació de una composición manual fuera del sistema
+                                    # (system/build_ring.py) -- se promueve igual que H,
+                                    # por uso real ya entregado, no por diseño anticipado
+        "approvals": 1,            # el póster en anillo ya se entregó y se consideró
+                                    # la mejor versión hasta ahora (ver memoria del proyecto)
+        "promoted": False,
+        "criteria": [
+            ("structure_type", "cyclic_ring", 30, True),
+            ("has_feedback_loop", True, 25, True),
+            ("n_items", (4, 7), 15, False),
+            ("has_gate", True, 15, False),
+            ("has_metrics", True, 10, False),
+            ("has_side_panel_warnings", True, 5, False),
+        ],
+    },
 }
 
 PROMOTION_THRESHOLD = 2  # aprobaciones humanas repetidas para considerarlo "confiable"

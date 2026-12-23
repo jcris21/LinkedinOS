@@ -37,9 +37,19 @@ pedir aprobación de pilar) — revisar la spec corta en el blueprint antes de d
   descomposición del dominio en 4 pilares, pain points del ICP y mapa semanal de un
   piloto de 1 mes (sin copy/calendario todavía — eso es trabajo de B1→B5).
 - [`docs/linkedin-trend-scout-arxiv-architecture.md`](docs/linkedin-trend-scout-arxiv-architecture.md) —
-  diseño de arquitectura (no implementado aún) para que B1 traiga señales de
-  novedad desde arXiv, filtradas por criterios explícitos, una por semana del
-  piloto.
+  extensión de B1: `system/arxiv_scout.py` trae un pool de papers de arXiv y usa
+  Gemini para puntuar el fit de cada uno contra los 4 pilares de `first_principles.md`,
+  una selección por pilar/semana (implementado y validado contra mocks; pendiente
+  de correr con red real).
+- [`docs/reference-poster-rakeshgohel-patterns.md`](docs/reference-poster-rakeshgohel-patterns.md) —
+  ingeniería inversa de dos pósters de referencia (@rakeshgohel01) para B3: atributos
+  visuales extraídos y los gaps concretos frente al sistema de pósters actual (flujo
+  vertical con gates, swimlanes rotadas, donuts de proporción, mini-diagramas de
+  comparación, barras de confianza, doble flujo con puente). El tratamiento de esos
+  gaps **no** es una librería de componentes nueva — es criterio explícito, ver
+  `linkedin-animated-post-builder-SKILL.md` §1.4. El gap #10 (el grafo en anillo vivía
+  en un script suelto, `build_ring.py`) ya se cerró: es el arquetipo de catálogo
+  `G_ciclo_retroalimentado`, ver tabla de abajo.
 
 ## `system/` — motor de render (código real, no las imágenes/videos generados)
 
@@ -50,9 +60,9 @@ pedir aprobación de pilar) — revisar la spec corta en el blueprint antes de d
 | `modules.py` | Librería de bloques visuales reusables (header, hub, funnel, timeline, cards_grid, footer, etc.) |
 | `graph.py` | Motor v3: layout de grafo en anillo con rutas SVG reales y pulsos animados vía CSS `offset-path` |
 | `palette.py` | Vocabulario visual muestreado de referencias maestras: acentos, `pill_card`, `side_panel`, `journey` |
-| `theme.py` | Temas `dark` / `balanced` |
-| `cases.py` / `run_case.py` | Casos de prueba end-to-end por arquetipo |
-| `build_ring.py` | Ensambla un póster completo usando `graph.py` + `palette.py` |
+| `theme.py` | Temas `dark` / `balanced` / `master` (índigo-naranja, para el arquetipo `G_ciclo_retroalimentado`) |
+| `cases.py` / `run_case.py` | Casos de prueba end-to-end por arquetipo (incl. `ciclo_agentico_ring`, el grafo en anillo ya integrado al catálogo) |
+| `build_ring.py` | Script original del grafo en anillo — referencia histórica; el layout ya vive en `composer.py::_assemble_ring` |
 | `render_anim.py` | Captura frame-exacta (Playwright + Web Animations API) → Ken Burns (ffmpeg) |
 
 Los outputs generados (`out_*.html/png`, `*_kenburns.mp4`) no se versionan — son

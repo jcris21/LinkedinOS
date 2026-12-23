@@ -4,6 +4,7 @@ es el texto/datos ya redactados que los módulos necesitan para pintarse.
 """
 
 import os
+import palette as P
 
 REFS = ["Feng et al. (2026). Graph Engineering in the Era of LLM Agents. arXiv:2608.21156",
         "Cao, Z. (2026). The End of Software Engineering. arXiv:2606.05608"]
@@ -171,6 +172,78 @@ CASES["ciclo_agentico"] = {
             dict(value="+200h", label="ahorradas por mes en el mismo piloto", color="#2EE6F0"),
             dict(value="≤38%", label="éxito en evolución continua: cae desde >80% (EvoClaw)", color="#D9661E"),
         ],
+        **AUTHOR,
+    },
+}
+
+# ---- Caso 6: mismo contenido del caso 5, pero maquetado con el arquetipo
+# G_ciclo_retroalimentado (grafo en anillo + gate, system/build_ring.py) en vez
+# de compare2+cycle_flow+cards_grid -- esto es lo que de verdad se entregó y se
+# consideró la mejor versión; este caso prueba que ahora matchea directo por
+# catálogo (score 100) en vez de necesitar composición + rechazo humano como
+# el caso 5. ----
+CASES["ciclo_agentico_ring"] = {
+    "signals": {
+        "structure_type": "cyclic_ring", "has_feedback_loop": True, "n_items": 6,
+        "has_gate": True, "has_metrics": True, "has_side_panel_warnings": True,
+    },
+    "content": {
+        "kicker": "INGENIERÍA AGÉNTICA",
+        "title": "Del SDLC al Ciclo Agéntico",
+        "subtitle": "Seis artefactos, un solo ciclo: por qué el desarrollo deja de ser una línea",
+        "contrast": ("El contraste",
+                     "requisitos → diseño → build → QA → release, en ese orden",
+                     "sin handoffs; el humano audita solo los puntos críticos"),
+        "nodes": [
+            dict(name="intent.md", icon="🎯", sub="qué construir\ny por qué", edge="modela"),
+            dict(name="spec.md", icon="📄", sub="diseño\ny enfoque", edge="descompone"),
+            dict(name="plan.md", icon="🗺️", sub="plan de\nimplementación", edge="ejecuta"),
+            dict(name="código + tests", icon="💻", sub="el diff\nverificable", edge="audita"),
+            dict(name="review", icon="🔍", sub="aprobación\ny deploy", edge="despliega"),
+            dict(name="producción", icon="📡", sub="incidente\no métrica", edge=""),
+        ],
+        "center": dict(title="El rastro de auditoría", sub="CADA ARTEFACTO QUEDA ESCRITO"),
+        "loop_label": "retroalimenta",
+        "accent": "orange", "close_accent": "blue",
+        "gate": ("¿punto crítico?", "lo audita un humano", "deploy automático"),
+        "gate_edge": 4,
+        "cards": [
+            (1, "📝", "Plan", "Diseño y requisitos convergen",
+             "Dejan de ser dos etapas con un handoff en medio.",
+             "🔎", "Señal", "una sola sesión produce intent y spec", "orange"),
+            (2, "📁", "Build", "El contexto vive en archivos",
+             "El conocimiento institucional sale de las cabezas.",
+             "🔎", "Señal", "un agente nuevo arranca sin onboarding", "purple"),
+            (3, "🧪", "Test", "Evals continuas, no QA final",
+             "La verificación corre con cada diff, no al cierre.",
+             "⚠", "Trampa", "evals que solo miden el happy path", "teal"),
+            (4, "🔁", "Maintain", "La alerta escribe el intent",
+             "Producción abre el siguiente ciclo por sí sola.",
+             "🔎", "Señal", "el incidente llega como spec, no como ticket", "green"),
+        ],
+        "side_panel": (
+            "⚠", "Las trampas",
+            [
+                P.trap("SDLC con un bot en medio",
+                       "Si una etapa sigue esperando a la anterior, no cambiaste de modelo."),
+                P.trap("Medir solo el pico de la demo",
+                       "Ahí es donde el éxito cae de >80% a ≤38% en evolución continua."),
+                P.trap("Saltarse la cadena por velocidad",
+                       "Ganas ritmo y pierdes el rastro que el incidente te va a pedir."),
+                P.trap("Automatizar también la auditoría",
+                       "Auditar todo con el agente es tan frágil como no auditar nada."),
+                P.ok_pill("cada commit deja el rastro que antes vivía en reuniones"),
+            ],
+            "red",
+        ),
+        "metrics_row": [
+            dict(value="-93%", label="tiempo de diagnóstico de causa raíz", color=P.a("green")),
+            dict(value="+200h", label="ahorradas por mes en el mismo piloto", color=P.a("blue")),
+            dict(value="≤38%", label="éxito en evolución continua (EvoClaw)", color=P.a("orange")),
+        ],
+        "journey": [("intent", "orange"), ("spec", "orange"), ("plan", "purple"),
+                    ("build", "purple"), ("review", "teal"), ("deploy", "blue"),
+                    ("producción", "green")],
         **AUTHOR,
     },
 }
