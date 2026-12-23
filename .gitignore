@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+# Generated render outputs — reproducible from system/, not checked in
+out_*.html
+out_*.png
+*_kenburns.mp4
+demo_*.mp4
+before_*.png
+*.mp4
+qa*.png
+check_*.png
+
+# arXiv scout — estado y outputs generados, no se versionan
+system/arxiv_seen.json
+docs/research_briefs/
+
+# Secretos y caches locales
+.env
+.env.*
+!.env.example
+.pytest_cache/
+
+# Salidas de render de casos de prueba y fotogramas temporales del video
+system/out/
+*_frames/

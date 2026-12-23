@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "post_id": "w1-mon",
+  "pillar": "P3",
+  "pain_point": "El conocimiento crítico de cómo resolver excepciones vive en la cabeza de 2-3 personas; la automatización sigue dependiendo de ellas.",
+  "date": "2027-01-04",
+  "status": "aprobado_copy",
+  "tone_reference": "Estilo directo y de líneas cortas, referencia general de /justinwelsh (no se leyó su perfil). La voz de LinkedIn de Cris sigue sin definirse.",
+  "hooks": [
+    {
+      "n": 1,
+      "type": "contraintuitivo",
+      "es": "La documentación incorrecta puede dañar a un agente de IA. La incompleta, no necesariamente.\nEl problema no es lo que falta: es lo que se presenta como cierto.",
+      "en": "Incorrect documentation can hurt an AI agent. Incomplete documentation, not necessarily.\nThe problem isn't what's missing. It's what's presented as certain."
+    },
+    {
+      "n": 2,
+      "type": "dato_insight",
+      "es": "517 afirmaciones sobre un sistema heredado: 490 confirmadas, 24 inferidas, 3 sin respuesta.\nEsas 3 son las que importan: son las que necesitan a una persona.",
+      "en": "517 claims about a legacy system: 490 confirmed, 24 inferred, 3 unanswered.\nThose 3 are the ones that matter: they're the ones that need a person."
+    },
+    {
+      "n": 3,
+      "type": "historia_corta",
+      "es": "Tu automatización de IA funciona hasta que Juan se va de vacaciones.\nUn paper reciente propone que la IA marque lo que no sabe como 'vacío', y que lo decida una persona.",
+      "en": "Your AI automation works until Juan goes on vacation.\nA recent paper proposes that the AI flag what it doesn't know as a 'gap', and that a person decides."
+    }
+  ],
+  "recommended_hook": {
+    "n": 3,
+    "reason": "Pone el pain point del pilar en la primera línea, así el piloto mide si ese dolor conecta con la audiencia. Coincide con la elección de Cris."
+  },
+  "chosen_hook": 3,
+  "poster": {
+    "title": {
+      "es": "Lo que solo sabe Juan",
+      "en": "What only Juan knows"
+    },
+    "subtitle": {
+      "es": "Confirmada → Inferida → Vacío: la IA marca lo que no sabe y una persona lo decide",
+      "en": "Confirmed → Inferred → Gap: the AI flags what it doesn't know and a person decides"
+    },
+    "steps": [
+      {
+        "es": "Confirmada: evidencia directa en el código",
+        "en": "Confirmed: direct evidence in the code",
+        "claim_ids": [
+          "c1",
+          "c3"
+        ]
+      },
+      {
+        "es": "Inferida: se apoya en patrones, pero no se presenta como certeza",
+        "en": "Inferred: backed by patterns, never presented as certain",
+        "claim_ids": [
+          "c1",
+          "c3"
+        ]
+      },
+      {
+        "es": "Vacío: no se pudo determinar con seguridad",
+        "en": "Gap: couldn't be determined safely",
+        "claim_ids": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "es": "Decisión humana: se resuelve y queda documentada",
+        "en": "Human decision: resolved and documented",
+        "claim_ids": [
+          "c2",
+          "c9"
+        ]
+      }
+    ],
+    "footnote": {
+      "es": "Caso educativo (cajero COBOL a Go). Clasificación interna del sistema, sin auditoría externa.",
+      "en": "Educational case (COBOL ATM to Go). The system's own classification, no external audit.",
+      "claim_ids": [
+        "c4",
+        "c5"
+      ]
+    },
+    "diagram_hint": "decision",
+    "metrics": [
+      {
+        "value": "490",
+        "label": {
+          "es": "afirmaciones confirmadas",
+          "en": "claims confirmed"
+        },
+        "claim_ids": [
+          "c1"
+        ]
+      },
+      {
+        "value": "24",
+        "label": {
+          "es": "inferidas",
+          "en": "inferred"
+        },
+        "claim_ids": [
+          "c1"
+        ]
+      },
+      {
+        "value": "3",
+        "label": {
+          "es": "vacíos: decide una persona",
+          "en": "gaps: a person decides"
+        },
+        "claim_ids": [
+          "c1"
+        ]
+      }
+    ]
+  },
+  "feed_copy": {
+    "es": "Tu automatización de IA funciona hasta que Juan se va de vacaciones.\n\nUn paper reciente propone que la IA marque lo que no sabe como \"vacío\", y que lo decida una persona.\n\nJuan es el que sabe qué hacer cuando el caso no sigue la regla.\n\nEl paper se llama Reversa. Usa agentes de IA para leer código viejo y escribir qué hace el sistema.\n\nLo interesante: separa tres cosas.\n\n→ Confirmada: tiene evidencia directa en el código.\n→ Inferida: se apoya en patrones, pero no se presenta como cierta.\n→ Vacío: no se pudo determinar con seguridad. Decide una persona.\n\nEn su caso de prueba, 5 vacíos críticos o moderados se resolvieron con una decisión humana documentada.\n\nLa diferencia: la decisión queda por escrito, no en la cabeza de alguien.\n\nPara los autores, una especificación honesta sobre lo que no sabe sirve más para mantener un sistema que una documentación fluida que presenta supuestos como hechos.\n\nOjo con lo que NO prueba:\n\nEs un caso educativo (un cajero en COBOL, un solo sistema). Y la clasificación la hizo el propio sistema, sin auditoría externa.\n\nEs evidencia temprana, no una prueba.\n\nOtro paper plantea el paso previo para agentes en la empresa: un registro de los datos de la empresa como punto de contacto con lo que ya existe. Es una propuesta de arquitectura, sin métricas.\n\nSi en tu empresa las excepciones viven en la cabeza de 2 o 3 personas, ya tienes vacíos.\n\nLa pregunta es si alguien los tiene anotados.\n\n¿Cuántos vacíos tiene tu proceso hoy, y quién los resuelve?\n\nFuentes:\nKandogan et al. (2025), arXiv:2504.08148\nMacedo et al. (2026), arXiv:2605.18684",
+    "en": "Your AI automation works until Juan goes on vacation.\n\nA recent paper proposes that the AI flag what it doesn't know as a \"gap\", and that a person decides.\n\nJuan is the one who knows what to do when the case doesn't follow the rule.\n\nThe paper is called Reversa. It uses AI agents to read old code and write down what the system does.\n\nThe interesting part: it separates three things.\n\n→ Confirmed: direct evidence in the code.\n→ Inferred: backed by patterns, never presented as certain.\n→ Gap: couldn't be determined safely. A person decides.\n\nIn its test case, 5 critical or moderate gaps were resolved by a documented human decision.\n\nThe difference: the decision is written down, not kept in someone's head.\n\nThe authors argue that an honest specification about what it doesn't know serves maintenance better than fluent documentation that presents assumptions as facts.\n\nHere's what it does NOT prove:\n\nIt's an educational case (one COBOL ATM, a single system). And the classification was done by the system itself, with no external audit.\n\nIt's early evidence, not proof.\n\nAnother paper describes the step before that for enterprise agents: a registry of the company's data as the touchpoint with what already exists. It's an architecture proposal, with no metrics.\n\nIf in your company the exceptions live in the heads of 2 or 3 people, you already have gaps.\n\nThe question is whether anyone has them written down.\n\nHow many gaps does your process have today, and who resolves them?\n\nSources:\nKandogan et al. (2025), arXiv:2504.08148\nMacedo et al. (2026), arXiv:2605.18684"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "text": "517 afirmaciones clasificadas: 490 confirmadas, 24 inferidas, 3 vacíos (clasificación interna, caso del cajero).",
+      "paper_id": "2605.18684v1",
+      "digest_ref": "2605.18684v1:numbers[0]",
+      "evidence": "The confidence report classified 517 claims in the active scope. Of this total, 490 were marked as confirmed, 24 as inferred, and 3 as gaps",
+      "section": "5 Exploratory Case Study: ATM COBOL to Go",
+      "kind": "resultado_medido"
+    },
+    {
+      "id": "c2",
+      "text": "Un vacío es información que no se pudo determinar con seguridad y necesita validación humana.",
+      "paper_id": "2605.18684v1",
+      "digest_ref": "2605.18684v1:f3",
+      "evidence": "A gap records information that could not be determined safely and needs human validation",
+      "section": "3 The Reversa Framework",
+      "kind": "propuesta"
+    },
+    {
+      "id": "c3",
+      "text": "Confirmada: evidencia directa; inferida: apoyada en patrones, no se escribe como certeza.",
+      "paper_id": "2605.18684v1",
+      "digest_ref": "2605.18684v1:f9",
+      "evidence": "A confirmed claim must have direct evidence in code or in a verifiable artifact. An inferred claim may be supported by recurring patterns, names, flows, or structure, but should not be written as certainty",
+      "section": "3 The Reversa Framework",
+      "kind": "propuesta"
+    },
+    {
+      "id": "c4",
+      "text": "La clasificación la hizo el propio sistema, sin auditoría externa.",
+      "paper_id": "2605.18684v1",
+      "digest_ref": "2605.18684v1:limits[0]",
+      "evidence": "should not be interpreted as factual precision, because there was no external audit of the claims",
+      "section": "5 Exploratory Case Study: ATM COBOL to Go",
+      "kind": "limite"
+    },
+    {
+      "id": "c5",
+      "text": "Un solo sistema, dominio simple, un solo interesado, migración educativa.",
+      "paper_id": "2605.18684v1",
+      "digest_ref": "2605.18684v1:limits[1]",
+      "evidence": "The case has only one system, a simple domain, a single stakeholder, and an educational COBOL-to-Go migration",
+      "section": "5 Exploratory Case Study: ATM COBOL to Go",
+      "kind": "limite"
+    },
+    {
+      "id": "c6",
+      "text": "Para los autores, una especificación honesta sobre sus vacíos sirve más para mantener un sistema que documentación fluida que presenta supuestos como hechos.",
+      "paper_id": "2605.18684v1",
+      "digest_ref": "2605.18684v1:f4",
+      "evidence": "a partially uncertain specification that is honest about its gaps is more useful for responsible maintenance than fluent documentation that presents assumptions as facts",
+      "section": "3 The Reversa Framework",
+      "kind": "argumento"
+    },
+    {
+      "id": "c7",
+      "text": "El Blueprint propone un registro de datos como punto de contacto con la infraestructura de datos existente.",
+      "paper_id": "2504.08148v1",
+      "digest_ref": "2504.08148v1:f2",
+      "evidence": "data registry stores metadata of data in the enterprise, and as such is a key touchpoint to the existing data infrastructure",
+      "section": "V Blueprint Components: Details",
+      "kind": "propuesta"
+    },
+    {
+      "id": "c8",
+      "text": "El Blueprint es un diseño de referencia: falta diseñar sus componentes clave.",
+      "paper_id": "2504.08148v1",
+      "digest_ref": "2504.08148v1:limits[0]",
+      "evidence": "much remains to be designed, specifically the key components such as agents, registries, planners, and optimizers themselves",
+      "section": "VII Discussion",
+      "kind": "limite"
+    },
+    {
+      "id": "c9",
+      "text": "En el caso de estudio, cinco vacíos críticos o moderados se resolvieron por decisión humana documentada.",
+      "paper_id": "2605.18684v1",
+      "digest_ref": "2605.18684v1:f6",
+      "evidence": "Five critical or moderate gaps were resolved by documented human decision; three remained residual; and two were removed from the parity scope",
+      "section": "5 Exploratory Case Study: ATM COBOL to Go",
+      "kind": "resultado_medido"
+    }
+  ],
+  "references": [
+    "Eser Kandogan et al. (2025). Orchestrating Agents and Data for Enterprise: A Blueprint Architecture for Compound AI. arXiv:2504.08148v1",
+    "Sanderson Oliveira de Macedo et al. (2026). Reversa: A Reverse Documentation Engineering Framework for Converting Legacy Software into Operational Specifications for AI Agents. arXiv:2605.18684v1"
+  ],
+  "open_questions": [
+    "'Juan' es un personaje ilustrativo tomado del pain point del pilar: no sale de ningún paper. La frase 'Juan es el que sabe qué hacer cuando el caso no sigue la regla' es del copy, no del paper.",
+    "El hook dice que el paper propone marcar lo que no sabe como 'vacío' y que lo decida una persona. Reversa también infiere (y lo etiqueta como inferido): por eso el post separa las tres categorías.",
+    "El paper no prueba que baje la dependencia de personas clave como Juan; el post no lo afirma.",
+    "Se omitió a propósito el 97,1 % de confianza del paper: es un índice interno y se leería como precisión.",
+    "diagram_hint 'decision' es una sugerencia; el matcher del póster decide el arquetipo.",
+    "Hashtags (3 a 5) y revisión de longitud quedan para el paso de QA.",
+    "Las tablas 1 a 7 de Reversa no están en el texto extraído: solo se usaron cifras del cuerpo.",
+    "La voz de LinkedIn de Cris sigue sin definirse a nivel de marca; el tono aprobado vale solo para este post."
+  ],
+  "decisions": [
+    {
+      "on": "2026-12-22",
+      "by": "Cris",
+      "item": "hook",
+      "value": "Hook 3 (historia_corta)"
+    },
+    {
+      "on": "2026-12-22",
+      "by": "Cris",
+      "item": "tono",
+      "value": "Líneas cortas, referencia general /justinwelsh. Aprobado para este post."
+    },
+    {
+      "on": "2026-12-22",
+      "by": "Cris",
+      "item": "persona gramatical",
+      "value": "Tuteo neutro (tienes, tu)"
+    },
+    {
+      "on": "2026-12-22",
+      "by": "Cris",
+      "item": "sección 'Ojo con lo que NO prueba'",
+      "value": "Se mantiene en el post"
+    },
+    {
+      "on": "2026-12-22",
+      "by": "Cris",
+      "item": "título del póster",
+      "value": "Lo que solo sabe Juan"
+    }
+  ]
+}

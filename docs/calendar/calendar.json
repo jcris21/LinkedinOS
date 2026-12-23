@@ -1,0 +1,156 @@
+{
+  "version": 2,
+  "generated_on": "2026-12-22",
+  "start_date": "2027-01-04",
+  "seed": "2027-01-04",
+  "pilot_weeks": 4,
+  "days": [
+    "mon",
+    "wed",
+    "fri",
+    "sun"
+  ],
+  "posts_per_week": 4,
+  "warnings": [
+    {
+      "type": "paper_ya_usado",
+      "paper_id": "http://arxiv.org/abs/2504.08148v1",
+      "pillar": "P2",
+      "week": 1,
+      "used_in_week": 1
+    },
+    {
+      "type": "papers_sin_confirmar",
+      "pillar": "P3",
+      "week": 1
+    },
+    {
+      "type": "papers_sin_confirmar",
+      "pillar": "P2",
+      "week": 1
+    },
+    {
+      "type": "papers_insuficientes",
+      "pillar": "P2",
+      "week": 1,
+      "have": 1,
+      "need": 2
+    },
+    {
+      "type": "papers_sin_confirmar",
+      "pillar": "P1",
+      "week": 1
+    }
+  ],
+  "weeks": [
+    {
+      "week": 1,
+      "start": "2027-01-04",
+      "omitted_pillar": "P4",
+      "paper_pillars": [
+        "P3",
+        "P2",
+        "P1"
+      ],
+      "omitted_papers": [
+        {
+          "pillar": "P2",
+          "id": "http://arxiv.org/abs/2504.08148v1",
+          "title": "Orchestrating Agents and Data for Enterprise: A Blueprint Architecture for Compound AI",
+          "used_in_week": 1
+        }
+      ],
+      "posts": [
+        {
+          "id": "w1-mon",
+          "date": "2027-01-04",
+          "weekday": "mon",
+          "pillar": "P3",
+          "pillar_label": "Grounding real",
+          "pain_point": "El conocimiento crítico de cómo resolver excepciones vive en la cabeza de 2-3 personas; la automatización sigue dependiendo de ellas.",
+          "source_type": "paper",
+          "format": "post",
+          "papers": [
+            {
+              "id": "http://arxiv.org/abs/2504.08148v1",
+              "arxiv_id": "2504.08148v1",
+              "title": "Orchestrating Agents and Data for Enterprise: A Blueprint Architecture for Compound AI",
+              "link": "https://arxiv.org/abs/2504.08148v1"
+            },
+            {
+              "id": "http://arxiv.org/abs/2605.18684v1",
+              "arxiv_id": "2605.18684v1",
+              "title": "Reversa: A Reverse Documentation Engineering Framework for Converting Legacy Software into Operational Specifications for AI Agents",
+              "link": "https://arxiv.org/abs/2605.18684v1"
+            }
+          ],
+          "papers_missing": 0,
+          "carousel_brief": null,
+          "status": "planificado"
+        },
+        {
+          "id": "w1-wed",
+          "date": "2027-01-06",
+          "weekday": "wed",
+          "pillar": "P2",
+          "pillar_label": "Multiagente con criterio",
+          "pain_point": "No sabemos si necesitamos un sistema multiagente o si un solo agente bien diseñado resolvería esto.",
+          "source_type": "paper",
+          "format": "post",
+          "papers": [
+            {
+              "id": "http://arxiv.org/abs/2512.02228v1",
+              "arxiv_id": "2512.02228v1",
+              "title": "STRIDE: A Systematic Framework for Selecting AI Modalities -- Agentic AI, AI Assistants, or LLM Calls",
+              "link": "https://arxiv.org/abs/2512.02228v1"
+            }
+          ],
+          "papers_missing": 1,
+          "carousel_brief": null,
+          "status": "pendiente_papers"
+        },
+        {
+          "id": "w1-fri",
+          "date": "2027-01-08",
+          "weekday": "fri",
+          "pillar": "P1",
+          "pillar_label": "Agentes a producción",
+          "pain_point": "Tenemos un piloto de IA que se ve bien en la demo pero se rompe o no escala en operación diaria.",
+          "source_type": "paper",
+          "format": "post",
+          "papers": [
+            {
+              "id": "http://arxiv.org/abs/2603.17419v1",
+              "arxiv_id": "2603.17419v1",
+              "title": "Caging the Agents: A Zero Trust Security Architecture for Autonomous AI in Healthcare",
+              "link": "https://arxiv.org/abs/2603.17419v1"
+            },
+            {
+              "id": "http://arxiv.org/abs/2612.25435v1",
+              "arxiv_id": "2612.25435v1",
+              "title": "Agent Identity Fabric (AIF): A Distributed Trust Architecture for Agentic AI",
+              "link": "https://arxiv.org/abs/2612.25435v1"
+            }
+          ],
+          "papers_missing": 0,
+          "carousel_brief": null,
+          "status": "planificado"
+        },
+        {
+          "id": "w1-sun",
+          "date": "2027-01-10",
+          "weekday": "sun",
+          "pillar": "P4",
+          "pillar_label": "ROI y gobernanza",
+          "pain_point": "Aprobamos presupuesto y estrategia de IA hace meses y seguimos sin nada en producción.",
+          "source_type": "carrusel",
+          "format": "carrusel",
+          "papers": [],
+          "papers_missing": 0,
+          "carousel_brief": "por_definir",
+          "status": "planificado"
+        }
+      ]
+    }
+  ]
+}

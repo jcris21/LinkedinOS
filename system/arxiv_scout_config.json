@@ -1,0 +1,44 @@
+{
+  "_note": "v2 (2026-12-21): un solo query compartido para los 4 pilares (antes eran 4 queries separados). Ver docs/linkedin-trend-scout-arxiv-architecture.md.",
+  "query": "all:ai AND all:agent",
+  "_query_note": "Equivalente a la URL arxiv.org/search?query=ai+agent (sin comillas -> AND de los 2 términos, no frase exacta). Ajustar si el pool sale demasiado ruidoso.",
+  "sort": "relevance",
+  "_sort_note": "'relevance' replica el order= vacío de tu URL. 'date' = sortBy=submittedDate (más nuevo primero). Elegiste 'relevance' para esta corrida.",
+  "max_results": 150,
+  "gemini_model": "gemini-2.5-flash",
+  "gemini_batch_size": 25,
+  "top_n_per_pillar": 2,
+  "rerank_top_k": 10,
+  "_rerank_note": "2ª pasada: por pilar, Gemini ordena comparativamente los top-K de la 1ª pasada (desempata scores iguales). 0 = desactivada.",
+  "threshold": 5,
+  "pillars": [
+    {
+      "id": "P1",
+      "week": 1,
+      "label": "Agentes a producción",
+      "description": "Por qué un agente que funciona en demo se rompe o no escala en operación diaria: evaluación, confiabilidad, observabilidad, modos de falla en producción.",
+      "pain_point": "Tenemos un piloto de IA que se ve bien en la demo pero se rompe o no escala en operación diaria."
+    },
+    {
+      "id": "P2",
+      "week": 2,
+      "label": "Multiagente con criterio",
+      "description": "Cuándo un sistema multiagente (orquestación, planning, coordinación entre agentes) se justifica de verdad vs. cuándo es sobre-diseño frente a un solo agente bien hecho.",
+      "pain_point": "No sabemos si necesitamos un sistema multiagente o si un solo agente bien diseñado resolvería esto."
+    },
+    {
+      "id": "P3",
+      "week": 3,
+      "label": "Grounding real",
+      "description": "Cómo reducir la dependencia de conocimiento tácito/excepciones manuales: RAG, tool-use, integración de agentes con sistemas y datos existentes (incl. MCP).",
+      "pain_point": "El conocimiento crítico de cómo resolver excepciones vive en la cabeza de 2-3 personas; la automatización sigue dependiendo de ellas."
+    },
+    {
+      "id": "P4",
+      "week": 4,
+      "label": "ROI y gobernanza",
+      "description": "Cómo medir productividad/ROI real de agentes, gobernanza y confianza para liderazgo, human-in-the-loop — hablarle a quien aprueba presupuesto, no solo a quien lo construye.",
+      "pain_point": "Aprobamos presupuesto y estrategia de IA hace meses y seguimos sin nada en producción."
+    }
+  ]
+}

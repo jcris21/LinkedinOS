@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "post_id": "w1-mon",
+  "pillar": "P3",
+  "pain_point": "El conocimiento crítico de cómo resolver excepciones vive en la cabeza de 2-3 personas; la automatización sigue dependiendo de ellas.",
+  "papers": [
+    {
+      "arxiv_id": "2504.08148v1",
+      "title": "Orchestrating Agents and Data for Enterprise: A Blueprint Architecture for Compound AI",
+      "source": "html",
+      "problem": "Integrar LLMs en la empresa (datos propios, APIs, costo, calidad, control) se hace pieza por pieza, sin una arquitectura general que los coordine.",
+      "proposal": "Una arquitectura de referencia: los modelos y APIs existentes se registran como agentes, los datos propios en un registro de datos, y planificadores descomponen y optimizan tareas bajo restricciones de costo, precisión y latencia. Los LLM quedan dentro de esa arquitectura, no al mando de todo.",
+      "method_steps": [
+        "Registrar modelos y APIs existentes como agentes en un agent registry",
+        "Registrar las fuentes de datos propias en un data registry",
+        "Un task planner arma un plan (grafo) de qué agente hace cada paso",
+        "Un task coordinator ejecuta el plan y vigila el presupuesto (tiempo, calidad, costo)",
+        "Los datos y las instrucciones circulan por streams observables"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "text": "Propone sacar a los LLM del centro de todo: quedan dentro de una arquitectura con componentes dedicados, con lógica y controles diseñados.",
+          "kind": "propuesta",
+          "quote": "our architecture puts LLMs within the confines of a larger architecture with dedicated components for specific functions with designed logic and controls",
+          "section": "I Introduction"
+        },
+        {
+          "id": "f2",
+          "text": "El registro de datos es el punto de contacto con la infraestructura de datos que ya existe en la empresa.",
+          "kind": "propuesta",
+          "quote": "data registry stores metadata of data in the enterprise, and as such is a key touchpoint to the existing data infrastructure",
+          "section": "V Blueprint Components: Details"
+        },
+        {
+          "id": "f3",
+          "text": "Hacer explícito el flujo de datos e instrucciones entre componentes mejora la observabilidad.",
+          "kind": "propuesta",
+          "quote": "This allows us to explicitly represent data and control exchanges, enhancing observability and support for a variety of workflows",
+          "section": "V Blueprint Components: Details"
+        },
+        {
+          "id": "f4",
+          "text": "El coordinador vigila durante la ejecución el tiempo, la calidad del resultado y el costo operativo.",
+          "kind": "propuesta",
+          "quote": "tracking factors such as execution time, result quality (e.g. accuracy), and operational costs",
+          "section": "V Blueprint Components: Details"
+        },
+        {
+          "id": "f5",
+          "text": "Los autores afirman que los LLM solos todavía no resuelven el problema de la planificación.",
+          "kind": "argumento",
+          "quote": "LLMs alone still cannot solve the planning problem",
+          "section": "VII Discussion"
+        },
+        {
+          "id": "f6",
+          "text": "Implementaron la arquitectura en un caso de RR. HH. (Agentic Employer) para ilustrarla; no reportan métricas del caso.",
+          "kind": "propuesta",
+          "quote": "we implemented the blueprint architecture to validate and showcase our proposal",
+          "section": "VI Case Study: Agentic Employer"
+        }
+      ],
+      "numbers": [],
+      "limits": [
+        {
+          "text": "Es un diseño de referencia: falta diseñar los componentes clave (agentes, registros, planificadores, optimizadores).",
+          "quote": "much remains to be designed, specifically the key components such as agents, registries, planners, and optimizers themselves",
+          "section": "VII Discussion"
+        },
+        {
+          "text": "Reconocen que los agentes son no deterministas y que encadenarlos plantea problemas de tolerancia a fallos y razonamiento.",
+          "quote": "being nondeterministic in nature, introduces concerns about fault-tolerance and reasoning capacity especially in workflows when chained together",
+          "section": "VII Discussion"
+        },
+        {
+          "text": "El caso de uso no se detalla en el paper.",
+          "quote": "Full details of the use-case application is beyond the scope of this paper",
+          "section": "VI Case Study: Agentic Employer"
+        }
+      ],
+      "for_the_leader": "Antes de automatizar, ¿tienen un inventario explícito de qué sistemas, modelos y datos puede usar un agente y cómo se controla su costo y su calidad? El paper lo plantea como arquitectura, no como resultado probado."
+    },
+    {
+      "arxiv_id": "2605.18684v1",
+      "title": "Reversa: A Reverse Documentation Engineering Framework for Converting Legacy Software into Operational Specifications for AI Agents",
+      "source": "html",
+      "problem": "Los sistemas heredados guardan reglas de negocio y excepciones operativas de forma implícita, y los agentes de código necesitan contexto y criterios de corrección explícitos para modificarlos con riesgo menor.",
+      "proposal": "Un framework multiagente que convierte código heredado en especificaciones operativas trazables al código, donde cada afirmación queda marcada como confirmada, inferida o vacío (gap) que requiere validación humana.",
+      "method_steps": [
+        "Agentes especializados mapean el proyecto, analizan módulos y extraen reglas implícitas",
+        "Se sintetiza la arquitectura y se escriben especificaciones por unidad",
+        "Un revisor vuelve al código original para verificar las afirmaciones frágiles y las reclasifica",
+        "Las preguntas sin respuesta y los vacíos se consolidan para validación humana"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "text": "El conocimiento operativo de un sistema heredado incluye excepciones y reglas acumuladas durante años, no solo código.",
+          "kind": "argumento",
+          "quote": "they concentrate business rules, architectural decisions, operational exceptions, data conventions, and usage flows accumulated over years of maintenance, modernization, and evolution",
+          "section": "1 Introduction"
+        },
+        {
+          "id": "f2",
+          "text": "Separa lo confirmado, lo inferido y lo que no se pudo determinar, en vez de esconder inferencias frágiles en texto fluido.",
+          "kind": "propuesta",
+          "quote": "Instead of hiding fragile inferences in declarative text, Reversa separates confirmed claims, inferred claims, and gaps that require human validation",
+          "section": "3 The Reversa Framework"
+        },
+        {
+          "id": "f3",
+          "text": "Un vacío es información que no se pudo determinar con seguridad y necesita validación humana.",
+          "kind": "propuesta",
+          "quote": "A gap records information that could not be determined safely and needs human validation",
+          "section": "3 The Reversa Framework"
+        },
+        {
+          "id": "f4",
+          "text": "Argumento central: una especificación honesta sobre sus vacíos es más útil que documentación fluida que presenta supuestos como hechos.",
+          "kind": "argumento",
+          "quote": "a partially uncertain specification that is honest about its gaps is more useful for responsible maintenance than fluent documentation that presents assumptions as facts",
+          "section": "3 The Reversa Framework"
+        },
+        {
+          "id": "f5",
+          "text": "El paper cita un trabajo ajeno (Macke y Doyle): la documentación incorrecta perjudica la comprensión de código de los LLM; la ausente o incompleta no necesariamente.",
+          "kind": "resultado_medido",
+          "quote": "incorrect documentation can harm LLM code understanding, while missing or incomplete documentation does not necessarily produce the same type of harm",
+          "section": "2 Background and Related Work"
+        },
+        {
+          "id": "f6",
+          "text": "En el caso de estudio (cajero COBOL a Go), de los vacíos críticos o moderados cinco se resolvieron por decisión humana documentada, tres quedaron residuales y dos salieron del alcance de paridad.",
+          "kind": "resultado_medido",
+          "quote": "Five critical or moderate gaps were resolved by documented human decision; three remained residual; and two were removed from the parity scope",
+          "section": "5 Exploratory Case Study: ATM COBOL to Go"
+        },
+        {
+          "id": "f7",
+          "text": "De un sistema sin pruebas se llegó a artefactos de especificación y 53 escenarios de paridad en Gherkin.",
+          "kind": "resultado_medido",
+          "quote": "a system without tests to a set of specification artifacts and 53 Gherkin parity scenarios",
+          "section": "5 Exploratory Case Study: ATM COBOL to Go"
+        },
+        {
+          "id": "f8",
+          "text": "No sostienen que varios agentes sean siempre mejores que uno: separan roles para crear puntos de control y poder rastrear en qué etapa entró un error.",
+          "kind": "argumento",
+          "quote": "The multi-agent decomposition in Reversa does not claim that multiple agents are always superior to a single agent",
+          "section": "6 Discussion"
+        },
+        {
+          "id": "f9",
+          "text": "Una afirmación confirmada exige evidencia directa en el código o en un artefacto verificable; una inferida puede apoyarse en patrones, nombres, flujos o estructura, pero no se escribe como certeza.",
+          "kind": "propuesta",
+          "quote": "A confirmed claim must have direct evidence in code or in a verifiable artifact. An inferred claim may be supported by recurring patterns, names, flows, or structure, but should not be written as certainty",
+          "section": "3 The Reversa Framework"
+        }
+      ],
+      "numbers": [
+        {
+          "value": "517 afirmaciones: 490 confirmadas, 24 inferidas, 3 vacíos",
+          "context": "clasificación interna del pipeline en el alcance activo del caso del cajero",
+          "quote": "The confidence report classified 517 claims in the active scope. Of this total, 490 were marked as confirmed, 24 as inferred, and 3 as gaps",
+          "section": "5 Exploratory Case Study: ATM COBOL to Go"
+        },
+        {
+          "value": "97.1 %",
+          "context": "índice de confianza interno (confirmada = 1.0, inferida = 0.5); no es precisión factual",
+          "quote": "the calculated internal confidence index was 97.1%",
+          "section": "5 Exploratory Case Study: ATM COBOL to Go"
+        },
+        {
+          "value": "10 vacíos de proyecto: 3 críticos, 3 moderados, 2 cosméticos, 2 fuera de alcance",
+          "context": "vacíos registrados por el proceso en el caso del cajero",
+          "quote": "the process registered 10 project gaps: 3 critical, 3 moderate, 2 cosmetic, and 2 out of scope",
+          "section": "5 Exploratory Case Study: ATM COBOL to Go"
+        },
+        {
+          "value": "9 de 11 tareas",
+          "context": "tareas de la reconstrucción en Go completadas al momento del inventario; la paridad con Docker estaba en curso y el corte final pendiente",
+          "quote": "At inventory time, 9 were completed, the Docker parity task was in progress, and the final cutover stage remained pending",
+          "section": "5 Exploratory Case Study: ATM COBOL to Go"
+        }
+      ],
+      "limits": [
+        {
+          "text": "El 97.1 % lo calcula el propio pipeline, sin auditoría externa: no mide exactitud real.",
+          "quote": "should not be interpreted as factual precision, because there was no external audit of the claims",
+          "section": "5 Exploratory Case Study: ATM COBOL to Go"
+        },
+        {
+          "text": "Un solo sistema, dominio simple, un solo interesado y migración educativa: no se generaliza a sistemas industriales.",
+          "quote": "The case has only one system, a simple domain, a single stakeholder, and an educational COBOL-to-Go migration",
+          "section": "5 Exploratory Case Study: ATM COBOL to Go"
+        },
+        {
+          "text": "No hay comparación controlada contra un solo agente, una herramienta convencional ni contra trabajar sin especificaciones.",
+          "quote": "There is no controlled comparison against a single agent, a conventional documentation tool, or execution without specifications",
+          "section": "5 Exploratory Case Study: ATM COBOL to Go"
+        },
+        {
+          "text": "La paridad final y el corte no se completaron en esta versión del estudio.",
+          "quote": "Final parity and cutover were not completed in this version of the study",
+          "section": "8 Conclusion"
+        }
+      ],
+      "for_the_leader": "Las excepciones que hoy solo sabe 'Juan' no se extraen solas del código: el paper trata esos puntos como vacíos que exigen una decisión humana documentada. La pregunta es cuántos de esos vacíos tiene su sistema y quién los resuelve, no si un agente puede documentarlo todo."
+    }
+  ],
+  "cross_paper": {
+    "agree": "Los dos tratan al agente o al LLM como una pieza dentro de una estructura explícita (registros y planificadores en uno, especificaciones trazables con confianza marcada en el otro), no como algo autónomo que se suelta sobre la empresa.",
+    "tension": "La arquitectura de referencia da por hecho que los activos de la empresa (APIs, modelos, datos) se pueden registrar y describir. Reversa ataca el paso anterior: ese conocimiento muchas veces no está descrito en ningún lado y vive en el código y en excepciones implícitas.",
+    "gap": "Ninguno mide el efecto en producción ni muestra cómo capturar excepciones que están solo en la cabeza de 2-3 personas, ni cuánto se reduce la dependencia de ellas."
+  },
+  "warnings": [
+    "2504.08148v1 no reporta evaluación cuantitativa: el caso de estudio es ilustrativo y no trae métricas. No hay cifras de resultado que citar.",
+    "2605.18684v1: el índice de 97.1 % es una clasificación interna del pipeline, sin auditoría externa. No presentarlo como precisión.",
+    "2605.18684v1: las tablas 1 a 7 no están en el texto extraído; solo se citan cifras del cuerpo.",
+    "2605.18684v1: el único caso es educativo y parcial (9 de 11 tareas); la autora declara no reclamar superioridad empírica.",
+    "Ambos papers son v1 (preprints sin revisión por pares)."
+  ]
+}
