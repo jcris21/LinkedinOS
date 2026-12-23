@@ -150,7 +150,9 @@ def check_simplicity(elements):
 
 
 def _poster_texts(poster, lang):
-    texts = [poster["title"][lang], poster["subtitle"][lang], poster["footnote"][lang]]
+    texts = [poster["title"][lang], poster["subtitle"][lang]]
+    if "footnote" in poster:
+        texts.append(poster["footnote"][lang])
     texts += [s[lang] for s in poster.get("steps", [])]
     for layer in poster.get("layers", []):
         texts += [layer["name"][lang], layer["desc"][lang]]
@@ -164,10 +166,10 @@ def _poster_texts(poster, lang):
 def check_numbers_traceable(copy_doc, lang, key="poster"):
     """Toda cifra del póster debe aparecer en la evidencia de los claims que cita."""
     poster = copy_doc[key]
-    cited = {c for s in poster.get("steps", []) + poster.get("layers", [])
+    cited = {c for s in poster.get("steps", []) + poster.get("layers", []) + poster.get("traps", [])
              for c in s.get("claim_ids", [])}
     cited |= {c for m in poster.get("metrics", []) for c in m.get("claim_ids", [])}
-    cited |= set(poster["footnote"].get("claim_ids", []))
+    cited |= set(poster.get("footnote", {}).get("claim_ids", []))
     evidence = " ".join(c["evidence"] for c in copy_doc["claims"] if c["id"] in cited)
     out = []
     for text in _poster_texts(poster, lang):

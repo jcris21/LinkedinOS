@@ -51,7 +51,7 @@ body.theme-balanced { background:linear-gradient(160deg,#F7FAFD 0%,#EEF3F9 55%,#
 body.theme-balanced .box { background:#FFFFFF !important; border:1.5px solid rgba(20,60,100,0.16) !important;
   box-shadow:0 6px 22px rgba(20,45,80,0.08) !important; }
 body.theme-balanced .m-footer-dark { background:#0B2A45 !important; border-radius:18px !important;
-  padding:16px 22px !important; color:#E8F4FB !important; }
+  padding:16px 22px !important; color:#E8F4FB !important; --mut:#9FB8CC !important; }
 body.theme-balanced .m-footer-dark .mut { color:#9FB8CC !important; }
 body.theme-balanced .avatar { border-color:#2EE6F0 !important; }
 """
@@ -68,7 +68,8 @@ body.theme-master { background:#DFE4EE !important; color:%(body)s !important;
 body.theme-master .canvas { background:%(page)s !important; gap:12px !important; }
 body.theme-master .box { background:#FFF !important; border:1.4px solid %(border)s !important;
   box-shadow:none !important; border-radius:13px !important; }
-body.theme-master .m-footer-dark { background:%(deep)s !important; border-radius:12px !important; }
+body.theme-master .m-footer-dark { background:%(deep)s !important; border-radius:12px !important;
+  color:#F2F5FF !important; --mut:#9BA9D6 !important; padding:12px 16px !important; }
 body.theme-master .m-footer-dark .mut { color:#9BA9D6 !important; }
 body.theme-master .avatar { border-color:%(orange)s !important; }
 body.theme-master .gnode { --nb:%(orange)s55; --nac:%(orange_chip)s; }

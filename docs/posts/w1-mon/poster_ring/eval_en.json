@@ -1,0 +1,282 @@
+{
+  "post_id": "w1-mon",
+  "lang": "en",
+  "verdict": "reprobado",
+  "dimensions": {
+    "legibilidad": {
+      "status": "fail",
+      "findings": 34
+    },
+    "simpleza": {
+      "status": "warn",
+      "findings": 1
+    },
+    "fidelidad_fuente": {
+      "status": "pass",
+      "findings": 0
+    },
+    "claridad_visual": {
+      "status": "revision_humana",
+      "detail": "sin juez de visión: la revisa una persona sobre el PNG"
+    },
+    "originalidad": {
+      "status": "pendiente_memoria",
+      "detail": "requiere el registro de pósters publicados"
+    },
+    "fidelidad_semantica": {
+      "status": "pendiente_juez",
+      "detail": "paráfrasis que cambian el sentido: pendiente de un juez de texto"
+    }
+  },
+  "stats": {
+    "elements": 49,
+    "words": 126
+  },
+  "findings": [
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.5px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "div: 'GROUNDING REAL'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "10.0px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "span: '✕'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.5px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "div: 'It graded itself.'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "10.0px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "span: '✕'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.5px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "div: 'Simple, educational domain.'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "10.0px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "span: '✕'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.5px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "div: 'Final parity pending.'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "10.0px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "span: '✕'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.5px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "div: 'Reference design only.'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.0px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "div: 'gaps logged'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.0px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "div: 'parity scenarios (Gherkin)'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "10.5px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "div: 'Kandogan et al. (2025). arXiv:2504.08148'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "tamano_fuente",
+      "severity": "warn",
+      "detail": "11.0px < 12.0px (ilegible en móvil al reducir el póster)",
+      "element": "div: 'AI PRODUCT / SYSTEMS'",
+      "fix": "subir a 12px o más"
+    },
+    {
+      "check": "contraste",
+      "severity": "fail",
+      "detail": "ratio 2.77 < 3.0",
+      "element": "div: 'GROUNDING REAL'",
+      "fix": "aclarar el texto u oscurecer el fondo"
+    },
+    {
+      "check": "contraste",
+      "severity": "warn",
+      "detail": "ratio 4.42 < 4.5",
+      "element": "div: 'documents'",
+      "fix": "subir el contraste"
+    },
+    {
+      "check": "contraste",
+      "severity": "warn",
+      "detail": "ratio 3.38 < 4.5",
+      "element": "span: '⚠'",
+      "fix": "subir el contraste"
+    },
+    {
+      "check": "contraste",
+      "severity": "warn",
+      "detail": "ratio 3.38 < 4.5",
+      "element": "div: \"⚠\\nWhat the paper doesn't prove\"",
+      "fix": "subir el contraste"
+    },
+    {
+      "check": "contraste",
+      "severity": "fail",
+      "detail": "ratio 2.83 < 3.0",
+      "element": "span: '✕'",
+      "fix": "aclarar el texto u oscurecer el fondo"
+    },
+    {
+      "check": "contraste",
+      "severity": "warn",
+      "detail": "ratio 3.92 < 4.5",
+      "element": "div: '✕\\nNo external audit'",
+      "fix": "subir el contraste"
+    },
+    {
+      "check": "contraste",
+      "severity": "fail",
+      "detail": "ratio 2.83 < 3.0",
+      "element": "span: '✕'",
+      "fix": "aclarar el texto u oscurecer el fondo"
+    },
+    {
+      "check": "contraste",
+      "severity": "warn",
+      "detail": "ratio 3.92 < 4.5",
+      "element": "div: '✕\\nA single case'",
+      "fix": "subir el contraste"
+    },
+    {
+      "check": "contraste",
+      "severity": "fail",
+      "detail": "ratio 2.83 < 3.0",
+      "element": "span: '✕'",
+      "fix": "aclarar el texto u oscurecer el fondo"
+    },
+    {
+      "check": "contraste",
+      "severity": "warn",
+      "detail": "ratio 3.92 < 4.5",
+      "element": "div: '✕\\nCutover unfinished'",
+      "fix": "subir el contraste"
+    },
+    {
+      "check": "contraste",
+      "severity": "fail",
+      "detail": "ratio 2.83 < 3.0",
+      "element": "span: '✕'",
+      "fix": "aclarar el texto u oscurecer el fondo"
+    },
+    {
+      "check": "contraste",
+      "severity": "warn",
+      "detail": "ratio 3.92 < 4.5",
+      "element": "div: '✕\\nBlueprint, no metrics'",
+      "fix": "subir el contraste"
+    },
+    {
+      "check": "contraste",
+      "severity": "warn",
+      "detail": "ratio 3.31 < 4.5",
+      "element": "div: '10'",
+      "fix": "subir el contraste"
+    },
+    {
+      "check": "contraste",
+      "severity": "warn",
+      "detail": "ratio 4.42 < 4.5",
+      "element": "div: '53'",
+      "fix": "subir el contraste"
+    },
+    {
+      "check": "recorte",
+      "severity": "fail",
+      "detail": "texto cortado por su contenedor",
+      "element": "h1: 'Before orchestrating agents, document wh'",
+      "fix": "acortar el texto o ampliar el contenedor"
+    },
+    {
+      "check": "recorte",
+      "severity": "fail",
+      "detail": "texto cortado por su contenedor",
+      "element": "span: 'Confirmed'",
+      "fix": "acortar el texto o ampliar el contenedor"
+    },
+    {
+      "check": "recorte",
+      "severity": "fail",
+      "detail": "texto cortado por su contenedor",
+      "element": "span: 'Inferred'",
+      "fix": "acortar el texto o ampliar el contenedor"
+    },
+    {
+      "check": "recorte",
+      "severity": "fail",
+      "detail": "texto cortado por su contenedor",
+      "element": "span: 'Gap'",
+      "fix": "acortar el texto o ampliar el contenedor"
+    },
+    {
+      "check": "recorte",
+      "severity": "fail",
+      "detail": "texto cortado por su contenedor",
+      "element": "span: 'Human decision'",
+      "fix": "acortar el texto o ampliar el contenedor"
+    },
+    {
+      "check": "recorte",
+      "severity": "fail",
+      "detail": "texto cortado por su contenedor",
+      "element": "div: '10'",
+      "fix": "acortar el texto o ampliar el contenedor"
+    },
+    {
+      "check": "recorte",
+      "severity": "fail",
+      "detail": "texto cortado por su contenedor",
+      "element": "div: '53'",
+      "fix": "acortar el texto o ampliar el contenedor"
+    },
+    {
+      "check": "simpleza",
+      "severity": "warn",
+      "detail": "126 palabras > 90",
+      "element": "póster",
+      "fix": "recortar texto secundario"
+    }
+  ]
+}

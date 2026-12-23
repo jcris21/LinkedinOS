@@ -425,5 +425,149 @@
         "c8"
       ]
     }
+  },
+  "poster_ring": {
+    "title": {
+      "es": "Antes de orquestar agentes, documenta lo que nadie escribió",
+      "en": "Before orchestrating agents, document what nobody wrote down"
+    },
+    "subtitle": {
+      "es": "La IA marca lo que ignora; una persona decide",
+      "en": "The AI flags what it doesn't know; a person decides"
+    },
+    "center": {
+      "title": {
+        "es": "El rastro de auditoría",
+        "en": "The audit trail"
+      },
+      "sub": {
+        "es": "CADA VACÍO QUEDA DOCUMENTADO",
+        "en": "EVERY GAP GETS DOCUMENTED"
+      },
+      "claim_ids": [
+        "c2",
+        "c9"
+      ]
+    },
+    "loop_label": {
+      "es": "documenta",
+      "en": "documents"
+    },
+    "gate": {
+      "question": {
+        "es": "¿vacío?",
+        "en": "gap?"
+      },
+      "yes": {
+        "es": "lo decide una persona",
+        "en": "a person decides"
+      },
+      "no": {
+        "es": "queda marcado",
+        "en": "stays flagged"
+      },
+      "claim_ids": [
+        "c2",
+        "c9"
+      ]
+    },
+    "traps_title": {
+      "es": "Lo que el paper no prueba",
+      "en": "What the paper doesn't prove"
+    },
+    "traps": [
+      {
+        "title": {
+          "es": "Sin auditoría externa",
+          "en": "No external audit"
+        },
+        "text": {
+          "es": "Se autoclasificó.",
+          "en": "It graded itself."
+        },
+        "claim_ids": [
+          "c4"
+        ]
+      },
+      {
+        "title": {
+          "es": "Un solo caso",
+          "en": "A single case"
+        },
+        "text": {
+          "es": "Dominio simple, educativo.",
+          "en": "Simple, educational domain."
+        },
+        "claim_ids": [
+          "c5"
+        ]
+      },
+      {
+        "title": {
+          "es": "Corte sin terminar",
+          "en": "Cutover unfinished"
+        },
+        "text": {
+          "es": "Paridad final pendiente.",
+          "en": "Final parity pending."
+        },
+        "claim_ids": [
+          "c13"
+        ]
+      },
+      {
+        "title": {
+          "es": "Blueprint sin métricas",
+          "en": "Blueprint, no metrics"
+        },
+        "text": {
+          "es": "Solo diseño de referencia.",
+          "en": "Reference design only."
+        },
+        "claim_ids": [
+          "c8"
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "value": "10",
+        "label": {
+          "es": "vacíos registrados",
+          "en": "gaps logged"
+        },
+        "claim_ids": [
+          "c10"
+        ]
+      },
+      {
+        "value": "53",
+        "label": {
+          "es": "escenarios de paridad (Gherkin)",
+          "en": "parity scenarios (Gherkin)"
+        },
+        "claim_ids": [
+          "c11"
+        ]
+      }
+    ],
+    "nodes_sub": [
+      {
+        "es": "evidencia directa",
+        "en": "direct evidence"
+      },
+      {
+        "es": "apoyada en patrones",
+        "en": "backed by patterns"
+      },
+      {
+        "es": "no determinable",
+        "en": "undeterminable"
+      },
+      {
+        "es": "queda documentada",
+        "en": "documented"
+      }
+    ]
   }
 }

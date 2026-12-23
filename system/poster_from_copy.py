@@ -19,6 +19,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import composer  # noqa: E402
+import palette as P  # noqa: E402
 import matcher  # noqa: E402
 import registry  # noqa: E402
 import theme  # noqa: E402
@@ -128,6 +129,42 @@ def _build_layers_case(copy_doc, poster, lang):
     return {"signals": signals, "content": content}
 
 
+def _build_ring_case(copy_doc, poster, lang):
+    """Variante anillo (bloque `poster_ring`): los 4 estados del bloque `poster` como ciclo
+    con compuerta, y los límites del paper como panel lateral."""
+    base = build_case(copy_doc, lang)["content"]
+    subs = [x[lang] for x in poster.get("nodes_sub", [])]
+    nodes = [{"name": c["title"], "icon": c["icon"], "edge": "",
+              "sub": _two_lines(subs[i] if i < len(subs) else c["desc"])}
+             for i, c in enumerate(base["steps_flow"])]
+    gate = poster["gate"]
+    traps = [P.trap(t["title"][lang], t["text"][lang]) for t in poster["traps"]]
+    if poster.get("ok"):
+        traps.append(P.ok_pill(poster["ok"]["text"][lang]))
+    content = {
+        **copy.deepcopy(AUTHOR),
+        "kicker": base["kicker"], "title": poster["title"][lang], "subtitle": poster["subtitle"][lang],
+        "nodes": nodes,
+        "center": {"title": poster["center"]["title"][lang], "sub": poster["center"]["sub"][lang]},
+        "loop_label": poster["loop_label"][lang], "accent": "orange", "close_accent": "blue",
+        "gate": (gate["question"][lang], gate["yes"][lang], gate["no"][lang]), "gate_edge": 2,
+        "side_panel": ("⚠", poster["traps_title"][lang], traps, "red"),
+        "metrics_row": [{"value": m["value"], "label": m["label"][lang],
+                         "color": P.a(("green", "blue", "orange")[i % 3])}
+                        for i, m in enumerate(poster.get("metrics", []))],
+        "refs": [short_ref(r) for r in copy_doc["references"]], "cta": LABELS[lang]["cta"],
+    }
+    signals = {"structure_type": "cyclic_ring", "has_feedback_loop": True, "n_items": len(nodes),
+               "has_gate": True, "has_metrics": True, "has_side_panel_warnings": True}
+    return {"signals": signals, "content": content}
+
+
+def _two_lines(text):
+    words = text.split()
+    half = len(words) // 2
+    return text if len(words) < 3 else " ".join(words[:half]) + "\n" + " ".join(words[half:])
+
+
 def build_case(copy_doc, lang, key="poster"):
     """Caso {signals, content} para el motor. No muta `copy_doc`."""
     if lang not in LANGS:
@@ -135,6 +172,8 @@ def build_case(copy_doc, lang, key="poster"):
     poster = copy_doc[key]
     if "layers" in poster:
         return _build_layers_case(copy_doc, poster, lang)
+    if "traps" in poster:
+        return _build_ring_case(copy_doc, poster, lang)
     steps = poster["steps"]
     steps_cards = []
     for i, step in enumerate(steps):
@@ -171,9 +210,11 @@ def _cited(poster):
         yield f"paso {i + 1}", step.get("claim_ids", [])
     for i, layer in enumerate(poster.get("layers", [])):
         yield f"capa {i + 1}", layer.get("claim_ids", [])
+    for i, trap in enumerate(poster.get("traps", [])):
+        yield f"límite {i + 1}", trap.get("claim_ids", [])
     for metric in poster.get("metrics", []):
         yield f"cifra {metric['value']}", metric.get("claim_ids", [])
-    yield "nota al pie", poster["footnote"].get("claim_ids", [])
+    yield "nota al pie", poster.get("footnote", {}).get("claim_ids", [])
 
 
 def validate(copy_doc, key="poster"):
@@ -193,7 +234,7 @@ def validate(copy_doc, key="poster"):
         if not re.search(rf"(?<!\d){re.escape(metric['value'])}(?!\d)", evidence):
             problems.append(f"cifra {metric['value']}: no aparece en la evidencia de {metric.get('claim_ids')}")
     for lang in LANGS:
-        for key in ("title", "subtitle", "footnote"):
+        for key in ("title", "subtitle") + (() if "traps" in poster else ("footnote",)):
             if not _text(poster.get(key, {}), lang):
                 problems.append(f"falta poster.{key}.{lang}")
         for i, step in enumerate(poster.get("steps", [])):
@@ -250,7 +291,8 @@ def main(argv=None):
     ap.add_argument("--poster-key", default="poster",
                     help="bloque de copy.json a renderizar (poster | poster_layers); "
                          "la salida va a docs/posts/<id>/<poster-key>/")
-    ap.add_argument("--theme", default="dark", choices=("dark", "balanced", "master"))
+    ap.add_argument("--theme", default=None, choices=("dark", "balanced", "master"),
+                    help="por defecto: master para el anillo, dark para el resto")
     ap.add_argument("--log", action="store_true", help="registrar la decisión en registry.json")
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):  # consola de Windows (cp1252) no imprime ▸ ni emojis
@@ -270,7 +312,8 @@ def main(argv=None):
         case = build_case(copy_doc, lang, args.poster_key)
         if lang == LANGS[0]:
             print(matcher.explain(propose_layout(case)))
-        html_str = render_html(case, args.theme, args.layout)
+        theme_name = args.theme or ("master" if "traps" in copy_doc[args.poster_key] else "dark")
+        html_str = render_html(case, theme_name, args.layout)
         base = os.path.join(out_dir, f"poster_{lang}")
         with open(base + ".html", "w", encoding="utf-8") as f:
             f.write(html_str)

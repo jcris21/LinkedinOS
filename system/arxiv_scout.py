@@ -39,6 +39,9 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pillar_papers  # noqa: E402  (contrato scout -> post/calendario)
+
 ATOM_NS = "{http://www.w3.org/2005/Atom}"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -230,14 +233,19 @@ def score_pool(entries, pillars, model, batch_size, gemini_fn=call_gemini):
 
 # --- Selección + output --------------------------------------------------
 
-def build_brief(pillar, entries_by_id, annotations, threshold, top_n):
+def select_chosen(pillar, annotations, threshold, top_n):
+    """(elegidos, calificados): los que llegan al umbral; si ninguno, los mejor puntuados."""
     ranked = sorted(
         (a for a in annotations.values() if pillar["id"] in a.get("fit", {})),
         key=lambda a: a["fit"][pillar["id"]]["score"],
         reverse=True,
     )
     qualified = [a for a in ranked if a["fit"][pillar["id"]]["score"] >= threshold]
-    chosen = qualified[:top_n] if qualified else ranked[:top_n]
+    return (qualified[:top_n] if qualified else ranked[:top_n]), qualified
+
+
+def build_brief(pillar, entries_by_id, annotations, threshold, top_n):
+    chosen, qualified = select_chosen(pillar, annotations, threshold, top_n)
 
     lines = [f"# Candidatos arXiv — Semana {pillar['week']} ({pillar['id']} — {pillar['label']})\n"]
     if not qualified:
@@ -300,6 +308,15 @@ def run(cfg, max_results, sort_key, model, batch_size, top_n, threshold, query_o
             reverse=True,
         )[:top_n]
         all_chosen_ids.update(ranked_ids)
+
+    chosen_by_pillar = {p["id"]: [a["id"] for a in select_chosen(p, annotations, threshold, top_n)[0]]
+                        for p in cfg["pillars"]}
+    export = pillar_papers.build_pillar_papers(
+        cfg["pillars"], chosen_by_pillar, entries_by_id, annotations,
+        previous=pillar_papers.load_pillar_papers(missing_ok=True),
+    )
+    pillar_papers.save_pillar_papers(export)
+    print(f"  -> {os.path.normpath(pillar_papers.DEFAULT_PATH)}")
 
     raw_cache = os.path.join(OUT_DIR, "pool_raw.json")
     with open(raw_cache, "w", encoding="utf-8") as f:
